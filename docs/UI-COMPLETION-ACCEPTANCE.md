@@ -170,3 +170,12 @@ npm run build
 - Added regression tests proving member routes are dispatched to the member portal and invoice navigation is not exposed through this dispatch to unrelated roles.
 - All data is synthetic and local to the prototype; no billing, recurring payment, contract, GST invoice or backend persistence is connected.
 - Browser interaction and responsive acceptance remain outstanding.
+
+
+## 17. Member route precedence correction — 1 January 2027
+
+- Moved the member-only route dispatch ahead of generic People and Finance workspace matching.
+- Corrects the route collision where the labels “Membership” and “Invoices” could be captured by generic workspaces before the dedicated member portal was reached.
+- The member-only route resolver still gates these destinations to the member role; unrelated stakeholder roles continue to use their appropriate workspaces.
+- This is a dispatch correction only; member billing and membership records remain illustrative local demo data with no payment, invoice issuance, receipt generation or persistence.
+- CI and browser-based interaction acceptance must be checked on the latest branch head.
