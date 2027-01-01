@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { dashboardProvider } from "../services/dashboard-provider";
 import type { DashboardSnapshot } from "../demo/types";
+import LandingPage from "../features/marketing/LandingPage";
 
 const navigation = [
   { section: "WORKSPACE", items: [["Overview", "◫"], ["Bookings", "▦"], ["Calendar", "▤"], ["Locations & resources", "⌖"], ["Memberships", "◎"]] },
@@ -11,6 +12,7 @@ const navigation = [
 const money = (amount: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
 
 export default function App() {
+  const [screen, setScreen] = useState<"marketing" | "workspace">("marketing");
   const [snapshot, setSnapshot] = useState<DashboardSnapshot | null>(null);
   const [active, setActive] = useState("Overview");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -18,6 +20,8 @@ export default function App() {
   const [notice, setNotice] = useState("");
 
   useEffect(() => { void dashboardProvider.getSnapshot().then(setSnapshot); }, []);
+
+  if (screen === "marketing") return <LandingPage onEnter={() => setScreen("workspace")} />;
 
   const choose = (item: string) => {
     setActive(item);
@@ -41,7 +45,7 @@ export default function App() {
     </aside>
     {menuOpen && <button className="scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
     <main className="main-area">
-      <header className="topbar"><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">☰</button><div className="breadcrumbs"><span>Corporate Sharing</span><b>/</b><strong>{active}</strong></div><div className="top-actions"><span className="demo-pill"><i /> DEMO ENVIRONMENT</span><button className="icon-button" aria-label="Notifications" onClick={() => setNotice("You are all caught up on notifications.")}>♧<i /></button><div className="role-select"><label htmlFor="role">VIEW AS</label><select id="role" value={role} onChange={e => setRole(e.target.value)}><option>Workspace administrator</option><option>Property manager</option><option>Reception & security</option><option>Finance administrator</option><option>Workspace member</option><option>Property owner</option><option>Resident / tenant</option><option>Vendor / technician</option></select></div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">☰</button><button className="public-link" onClick={() => setScreen("marketing")}>↖ Public site</button><div className="breadcrumbs"><span>Corporate Sharing</span><b>/</b><strong>{active}</strong></div><div className="top-actions"><span className="demo-pill"><i /> DEMO ENVIRONMENT</span><button className="icon-button" aria-label="Notifications" onClick={() => setNotice("You are all caught up on notifications.")}>♧<i /></button><div className="role-select"><label htmlFor="role">VIEW AS</label><select id="role" value={role} onChange={e => setRole(e.target.value)}><option>Workspace administrator</option><option>Property manager</option><option>Reception & security</option><option>Finance administrator</option><option>Workspace member</option><option>Property owner</option><option>Resident / tenant</option><option>Vendor / technician</option></select></div></div></header>
       <div className="content">
         <div className="welcome-row"><div><div className="eyebrow"><span /> THURSDAY, JANUARY 01, 2027</div><h1>Good morning, Abilash<span>.</span></h1><p>Here’s what’s happening across your workspaces today.</p></div><button className="primary-button" onClick={() => setNotice("New booking flow opened in this prototype preview.")}><span>＋</span> Create booking <b>↗</b></button></div>
         {notice && <div className="notice"><span>✳</span>{notice}<button onClick={() => setNotice("")}>Dismiss</button></div>}
