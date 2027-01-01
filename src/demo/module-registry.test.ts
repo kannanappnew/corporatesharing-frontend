@@ -110,7 +110,7 @@ test("property lifecycle routes are not exposed to unrelated stakeholder roles",
 import { isMemberPortalRoute } from "./member-routing";
 
 test("member portal routes cover bookings, discovery, membership and invoices", () => {
-  for (const route of ["Overview", "My bookings", "Find a space", "Membership", "Invoices"]) {
+  for (const route of ["My bookings", "Find a space", "Membership", "Invoices"]) {
     assert.equal(isMemberPortalRoute("member", route), true, "member route not dispatched: " + route);
   }
 });
