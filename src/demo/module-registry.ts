@@ -395,6 +395,7 @@ navigationModules.push({ id: "role-access", label: "Role access", category: "Adm
 navigationModules.push({ id: "location-configuration", label: "Location configuration", category: "Administration", description: "Configure module availability and role visibility per location.", availability: "prototype" });
 navigationModules.push({ id: "organization-settings", label: "Organization settings", category: "Administration", description: "Manage organization identity, tax, regional and brand settings.", availability: "prototype" });
 navigationModules.push({ id: "legal-entities-portfolio", label: "Legal entities & portfolio", category: "Administration", description: "Manage legal entity records and property portfolio relationships.", availability: "prototype" });
+navigationModules.push({ id: "property-hierarchy", label: "Property hierarchy", category: "Property", description: "Manage buildings, floors, units and rentable resources.", availability: "prototype" });
 
 const moduleByLabel = new Map(navigationModules.map(module => [module.label, module]));
 export function getNavigationModule(label: string): NavigationModule {
