@@ -107,3 +107,14 @@ The following source-level remediation has been committed after the original aud
 - **UI-010 — remediated:** the app shell now uses the synthetic demo identity “Alex Morgan”.
 
 **Verification status:** the first CI attempt for this implementation batch failed because the newly added commercial-tenant role object was missing a comma in src/demo/roles.ts. That syntax defect has been corrected in a subsequent commit. A successful CI run against the corrected latest branch head is still required. No browser screenshots, responsive viewport captures or assistive-technology tests have been performed.
+## 8. Second implementation increment — 1 January 2027
+
+- **Platform Admin JSX:** the incomplete component markup that caused CI TypeScript failure was replaced with a complete, type-safe component. Organization creation, subscription plan selection, support assignment/resolution, status actions and preview boundaries remain local-demo only.
+- **Commercial tenant:** added a dedicated tenancy portal with lease summary, rent/CAM statement, document register, request creation and request search.
+- **Vendor/technician:** added a dedicated workbench for assigned jobs, accept/decline, proposed site visits, progress updates, completion notes and quotation submission. Attachments, customer sign-off, dispatcher notifications and SLA services remain backend-dependent.
+- **PWA:** replaced navigation-only fallback with shell and static-asset caching, added an offline fallback page, added a user-controlled update action and a browser-supported install prompt.
+- **Routing:** commercial tenant and vendor technician navigation now dispatches to their dedicated workspaces.
+
+**CI evidence:** run #538 (push) for commit 3166e5be7771c0f8f49f206eaaa48aaa03f6d344 completed successfully: accounting/navigation tests, TypeScript typecheck and production build all passed. This successful run predates the final vendor portal and install-prompt commits. A new CI run is queued for the latest head; its result must be checked before acceptance.
+
+**Outstanding:** owner and residential workflows still need a complete interaction audit; reports still use demo catalogue data rather than live datasets; accessibility and screenshot-based browser acceptance are not yet established.
