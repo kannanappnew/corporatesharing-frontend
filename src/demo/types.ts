@@ -17,6 +17,11 @@ export type Booking = {
   time: string;
   amount: number;
   status: "Confirmed" | "Awaiting payment" | "Checked in" | "Cancelled";
+  startsAt?: string;
+  endsAt?: string;
+};
+
+export type ResourceBlock = { id:string; location:string; resource:string; start:string; end:string; reason:string };
 };
 
 export type DashboardSnapshot = {
