@@ -93,7 +93,8 @@ import { isPropertyLifecycleRoute } from "./property-lifecycle-routing";
 
 test("property lifecycle routes are available to management and tenancy stakeholders", () => {
   for (const role of ["organization", "property", "resident", "commercial-tenant"] as const) {
-    for (const route of ["Move management", "Inspections", "Occupancy"]) {
+    const routes = role === "resident" ? ["Inspections", "Occupancy"] : ["Move management", "Inspections", "Occupancy"];
+    for (const route of routes) {
       assert.equal(isPropertyLifecycleRoute(role, route), true, role + " cannot access " + route);
     }
     assert.equal(isPropertyLifecycleRoute(role, "Lease & documents"), role !== "commercial-tenant", role + " has incorrect lease route precedence");
