@@ -74,3 +74,17 @@ test("administrative roles cannot enter owner or resident portal dispatch", () =
   assert.equal(isOwnerResidentPortalRoute("platform", "Maintenance"), false);
   assert.equal(isOwnerResidentPortalRoute("vendor", "Service requests"), false);
 });
+
+import { isReceptionSecurityRoute } from "./reception-routing";
+
+test("reception role dispatches visitor, access, delivery and help workflows", () => {
+  for (const route of ["Overview", "Check-ins", "Visitors", "Access log", "Deliveries", "Help requests"]) {
+    assert.equal(isReceptionSecurityRoute("reception", route), true, "reception route not dispatched: " + route);
+  }
+});
+
+test("non-reception roles cannot dispatch to reception-only routes", () => {
+  assert.equal(isReceptionSecurityRoute("organization", "Visitors"), false);
+  assert.equal(isReceptionSecurityRoute("resident", "Access log"), false);
+  assert.equal(isReceptionSecurityRoute("vendor", "Deliveries"), false);
+});
