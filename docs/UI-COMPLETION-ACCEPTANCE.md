@@ -150,3 +150,13 @@ npm run build
 - Added responsive action styling and preserved the explicit ledger-to-date limitation because demo journal entries do not include transaction dates.
 - No real owner statement, statutory report, payment or remittance is generated.
 - CI must pass on the latest branch head; browser acceptance remains outstanding.
+
+
+## 15. Reporting catalogue accuracy and export safety — 1 January 2027
+
+- Removed the reporting-period selector because the current catalogue has no date-filtered report datasets; this prevents the UI from implying that selecting a period changes report results.
+- Renamed catalogue entries from “Ready to run” to “Defined” and clarified that report selection opens a catalogue specification only.
+- Added a clear live-dataset connection status and updated catalogue copy to distinguish report definitions from operational report execution.
+- Hardened catalogue CSV export with UTF-8 BOM, quoted values, formula-leading text neutralization and explicit DOM cleanup.
+- Live tenant-scoped metrics, date-range queries, drill-down, scheduled delivery and report-result exports remain backend-dependent and are not implemented in this UI-only phase.
+- Browser acceptance remains outstanding.
