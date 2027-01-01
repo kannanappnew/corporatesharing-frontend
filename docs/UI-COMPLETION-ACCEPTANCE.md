@@ -219,6 +219,7 @@ npm run build
 
 - Added an illustrative plan-to-capability matrix for portfolio, finance, maintenance, analytics, governance and external integrations.
 - Added an organization selector and tenant-level entitlement override preview with inherited-plan values and local custom overrides.
+- Extracted plan-entitlement resolution into a small typed demo model and added automated tests for plan inclusion, inherited values and tenant override precedence.
 - Override state is in-memory only. It does not change tenant authorization, module visibility, API permissions, billing or contractual plan entitlements.
 - The plan catalogue and pricing remain illustrative and require commercial approval before use as an offer.
 - CI and browser interaction/accessibility acceptance remain outstanding on the latest head.
