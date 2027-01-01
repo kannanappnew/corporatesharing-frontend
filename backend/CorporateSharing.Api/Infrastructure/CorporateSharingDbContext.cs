@@ -17,6 +17,7 @@ public sealed class CorporateSharingDbContext(DbContextOptions<CorporateSharingD
             entity.ToTable("tenants");
             entity.HasKey(x => x.Id);
             entity.Property(x => x.Name).HasMaxLength(160).IsRequired();
+            entity.HasQueryFilter(x => x.TenantId == tenant.TenantId);
         });
         modelBuilder.Entity<LegalEntityRecord>(entity =>
         {
