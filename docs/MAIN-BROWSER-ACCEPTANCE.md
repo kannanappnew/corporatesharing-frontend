@@ -21,6 +21,7 @@
 - Simulated offline reload on the production preview rendered the homepage with the network disabled; cached JS and CSS assets were served by the active service worker.
 - axe-core color-contrast checks passed on the public landing page and all 10 demo stakeholder roles after color corrections.
 - Keyboard smoke check: the first Tab stop reaches the brand link and exposes a visible browser focus outline; active-location and role selectors have associated labels.
+- Workspace modal keyboard checks: booking, unit, membership, invite, work-order, amenity reservation, community event, procurement and finance dialog flows opened; focus entered each dialog, Shift+Tab remained within it, Escape closed it, and focus returned to the invoking action. Move-management dialog was not opened by the current automated trigger and remains unverified.
 - Navigation customizer dialog: initial focus enters the dialog, Tab and Shift+Tab wrap within it, Escape closes it, and focus returns to the trigger.
 
 ## Fixes made during acceptance
@@ -32,7 +33,13 @@
 ## Open acceptance findings
 1. **Full keyboard and screen-reader acceptance remains open.** The navigation customizer now has initial focus, a Tab/Shift+Tab focus trap, Escape dismissal and focus restoration. Other modal workflows, full-page keyboard paths, screen-reader announcements and assistive-technology checks remain outstanding.
 2. **PWA install prompt remains unverified.** Service-worker registration, manifest and offline reload were verified, but browser install prompt behavior was not available in this Linux headless session.
-3. **Bundle size warning remains.** Main JS chunk is approximately 668 kB uncompressed; consider route-level code splitting.
+3. **Bundle size warning remains.** Main JS chunk is approximately 671 kB uncompressed (168 kB gzip); consider route-level code splitting.
+
+## Latest local verification — 1 January 2027
+- `npm run build`: passed after the shared dialog keyboard handler change.
+- `npm test`: 52/52 passed.
+- The local build still emits the Vite large-chunk warning.
+- The above new dialog code has not yet been accepted by GitHub Actions; CI must pass on the resulting commit.
 
 ## Release decision
 Browser acceptance is **in progress, not complete**. Do not claim full accessibility or offline acceptance, and do not begin backend integration until the open acceptance findings are closed or explicitly accepted by the product owner.
