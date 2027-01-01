@@ -275,3 +275,30 @@ test("filters journal entries by legal entity and property without mixing unassi
   assert.equal(filterJournalEntries(entries, "le-demo-01", "all").some(entry => entry.sourceId === "DIM-4"), false);
   assert.throws(() => makeJournal("DIM-5", "Invalid dimension", validLines, 35, { legalEntityId: "", propertyId: null }));
 });
+
+test("consolidates company-wide payment, procurement and property journals by legal entity", () => {
+  const entries = [
+    makeJournal("PAY-DIM", "Customer payment", [
+      { accountCode: "1010", debit: 500, credit: 0 },
+      { accountCode: "1200", debit: 0, credit: 500 },
+    ], 41, { legalEntityId: "le-demo-01", propertyId: null }),
+    makeJournal("PROC-DIM", "Supplier invoice", [
+      { accountCode: "5100", debit: 200, credit: 0 },
+      { accountCode: "2100", debit: 0, credit: 200 },
+    ], 42, { legalEntityId: "le-demo-01", propertyId: null }),
+    makeJournal("PROP-DIM", "Property charge", [
+      { accountCode: "1200", debit: 300, credit: 0 },
+      { accountCode: "4000", debit: 0, credit: 300 },
+    ], 43, { legalEntityId: "le-demo-01", propertyId: "prop-cs-01" }),
+    makeJournal("OTHER-DIM", "Separate entity journal", [
+      { accountCode: "1010", debit: 900, credit: 0 },
+      { accountCode: "4000", debit: 0, credit: 900 },
+    ], 44, { legalEntityId: "le-other", propertyId: null }),
+  ];
+  const consolidated = filterJournalEntries(entries, "le-demo-01");
+  assert.equal(consolidated.length, 3);
+  assert.equal(trialBalance(consolidated, "9999-12-31").find(account => account.code === "1010")?.debitBalance, 500);
+  assert.equal(trialBalance(consolidated, "9999-12-31").find(account => account.code === "4000")?.creditBalance, 300);
+  assert.equal(filterJournalEntries(entries, "le-demo-01", "prop-cs-01").length, 1);
+  assert.equal(filterJournalEntries(entries, "le-other").length, 1);
+});
