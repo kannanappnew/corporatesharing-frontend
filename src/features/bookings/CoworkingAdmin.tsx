@@ -14,7 +14,8 @@ const seedMemberships:Membership[] = [
 
 export default function CoworkingAdmin({snapshot,bookings,blocks,onBlocksChange,initialTab,onNotice}:Props){
  const [tab,setTab]=useState(initialTab);
- const [calendarMode,setCalendarMode]=useState<"day"|"week"|"month">("week");\n const [calendarDate,setCalendarDate]=useState("2027-01-02");
+ const [calendarMode,setCalendarMode]=useState<"day"|"week"|"month">("week");
+ const [calendarDate,setCalendarDate]=useState("2027-01-02");
  const [memberships,setMemberships]=useState(seedMemberships);
  const [location,setLocation]=useState("Downtown");
  const [resource,setResource]=useState(resources[0]);
