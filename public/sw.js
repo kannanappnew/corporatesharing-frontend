@@ -41,14 +41,15 @@ self.addEventListener("fetch", event => {
   }
   if (["script","style","image","font"].includes(request.destination)) {
     event.respondWith((async () => {
-      const cached = await caches.match(request);
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request) || await cache.match(request.url, { ignoreSearch: true });
       if (cached) return cached;
       try {
         const response = await fetch(request);
-        if (response.ok) (await caches.open(CACHE_NAME)).put(request, response.clone());
+        if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch {
-        return cached || Response.error();
+        return Response.error();
       }
     })());
   }
