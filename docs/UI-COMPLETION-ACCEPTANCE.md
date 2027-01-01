@@ -195,3 +195,5 @@ npm run build
 - Corrected dispatch precedence so the general property lifecycle resolver no longer intercepts the commercial tenant's dedicated `Lease & documents` route.
 - Added regression coverage for all commercial-tenant portal routes and role isolation, and updated lifecycle route expectations.
 - This is a routing correctness fix; it does not connect lease execution, billing, CAM reconciliation, payments or external service workflows.
+- Follow-up route audit also keeps resident "Move management" in the resident self-service portal instead of allowing the broader property lifecycle workspace to intercept it. A regression test protects this precedence.
+- Vendor "Overview" is now dispatched to the dedicated technician workspace before the generic overview dashboard branch.
