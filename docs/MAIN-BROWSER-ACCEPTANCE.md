@@ -43,6 +43,7 @@
 - GitHub Actions run #790 for property finance search and status-filter accessible names: passed.
 - GitHub Actions run #791 for this acceptance-report update: passed.
 - GitHub Actions run #794 for the move-checklist accessibility grouping change: passed. The checklist is now exposed as a named group using its visible heading; individual checkboxes remain native labelled controls. This is a source/CI improvement, not a substitute for browser keyboard or screen-reader testing.
+- Additional source audit covered Member Portal, Commercial Tenant Portal, Owner/Resident Portal, Vendor/Technician, Reception/Security and Visitor workspaces. All inspected input/select/textarea controls were associated with visible labels or had explicit accessible names; no further source changes were warranted in this pass.
 - Follow-up source audit: the Owner/Resident portal move-management checklist uses native checkbox controls inside associated labels. The move-management workflow remains browser-keyboard unverified; source inspection alone is not treated as an interaction test.
 - Vendor/Technician quotation and job-update form controls are also associated with visible labels; the work-order selector is nested in its visible label.
 - A source audit confirmed the inspected booking, notification, platform-audit, maintenance-form and people-invitation controls are already associated with visible labels or explicit accessible names; no redundant attributes were added.
