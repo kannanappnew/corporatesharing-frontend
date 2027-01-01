@@ -22,7 +22,6 @@ export type Booking = {
 };
 
 export type ResourceBlock = { id:string; location:string; resource:string; start:string; end:string; reason:string };
-};
 
 export type DashboardSnapshot = {
   locations: WorkspaceLocation[];
