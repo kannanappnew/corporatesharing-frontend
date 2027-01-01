@@ -143,3 +143,9 @@ The following source-level remediation has been committed after the original aud
 - Latest push CI run **#674** passed unit tests, TypeScript typecheck and production build for source head `ba75e75c80d8ce78ec0039e108cb227a0497e8a7`.
 
 **Acceptance status:** route-precedence fixes and configured CI checks are complete. The broader UI audit findings above are not all closed by these changes. Browser-based role walkthroughs, responsive viewport captures, keyboard and assistive-technology checks, and PWA device acceptance remain unverified. Keep PR #2 in draft until these checks are completed.
+## 12. Public marketing journey increment — 1 January 2027
+
+- **Public website gap partially closed:** the landing page now includes a dedicated plan comparison section for Essential, Portfolio and Enterprise positioning, plus a responsive demo enquiry form.
+- Plan descriptions are illustrative; no pricing, service entitlement or contract terms are claimed.
+- Enquiry submission validates required fields and shows a local demo confirmation only. It does not send email, create a CRM lead or persist submitted details.
+- Remaining public-site acceptance includes browser walkthrough, responsive screenshot validation, actual route/deep-link coverage and accessible interaction testing.
