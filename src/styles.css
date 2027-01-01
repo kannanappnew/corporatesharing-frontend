@@ -112,3 +112,31 @@
 .notification-preferences p{margin:6px 0 0;color:#89969d;font-size:9px;line-height:1.5}
 .notification-footer{display:flex;justify-content:flex-end;padding:10px 16px}
 @media(max-width:680px){.notification-popover{position:fixed;top:70px;right:12px;left:12px;width:auto;max-height:calc(100vh - 90px)}}
+
+
+/* Owner and resident self-service portal */
+.portal-workspace{display:grid;gap:16px}
+.portal-intro{padding:4px 2px 2px}
+.portal-intro h2{font:600 23px Manrope,sans-serif;letter-spacing:-.7px;color:#263d4d;margin:7px 0}
+.portal-intro p{max-width:680px;color:#84919a;font-size:10px;line-height:1.7;margin:0}
+.portal-panel{padding:19px}
+.portal-finance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.portal-finance-grid>div{padding:14px;border:1px solid #edf1f2;border-radius:9px;background:#fbfcfc}
+.portal-finance-grid small,.portal-finance-grid b{display:block}
+.portal-finance-grid small{font-size:9px;color:#89969d;margin-bottom:8px}
+.portal-finance-grid b{font:600 17px Manrope,sans-serif;color:#314b5b}
+.portal-list{margin-top:14px}
+.portal-list-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #edf1f2}
+.portal-list-row>div:first-child{min-width:0;flex:1}
+.portal-list-row b{display:block;color:#354e5e;font-size:10px}
+.portal-list-row small{display:block;margin-top:4px;color:#89969d;font-size:9px}
+.portal-actions{display:flex;gap:6px;flex-wrap:wrap}
+.portal-actions .secondary-button{margin:0;padding:7px 10px}
+.portal-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.portal-form-grid label{display:grid;gap:6px;color:#6f7f89;font-size:9px;font-weight:600}
+.portal-form-grid input,.portal-form-grid select{min-width:0;width:100%;padding:10px 11px;border:1px solid #dfe7eb;border-radius:8px;background:#fff;color:#344e5e;font:10px 'DM Sans',sans-serif}
+.portal-form-grid input:focus-visible,.portal-form-grid select:focus-visible,.portal-check input:focus-visible{outline:2px solid #1769aa;outline-offset:2px}
+.portal-check{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid #edf1f2;color:#516875;font-size:10px}
+.portal-check input{accent-color:#1769aa;width:15px;height:15px}
+@media(max-width:760px){.portal-finance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-list-row{align-items:flex-start;flex-wrap:wrap}.portal-list-row>div:first-child{flex-basis:calc(100% - 90px)}.portal-actions{width:100%}}
+@media(max-width:460px){.portal-form-grid{grid-template-columns:1fr}.portal-panel{padding:14px}.portal-finance-grid b{font-size:14px}}
