@@ -118,3 +118,13 @@ npm run build
 - Added responsive styling for lease actions, charge queries and CAM breakdown.
 - All interactions remain local demo state. No landlord/manager notification, legal notice, payment, invoice, dispute resolution, CAM reconciliation or document execution is connected.
 - CI must pass on the latest head; browser-based workflow acceptance remains outstanding.
+
+
+## 12. Tenant CAM allocation preview — 1 January 2027
+
+- Added a tenant-level CAM allocation preview to the property finance workspace.
+- Supports switching the illustrative allocation basis between carpet area and equal unit share.
+- Shows the posted CAM expense pool, calculated allocation preview and rounding variance alongside sample tenant/unit allocations.
+- Added responsive styling for the allocation selector, summary and allocation table.
+- The preview uses synthetic tenant areas and only demo-ledger expense entries. It does not create tenant charges, issue invoices, approve a reconciliation or collect payments.
+- CI must pass on the latest branch head; browser acceptance remains outstanding.
