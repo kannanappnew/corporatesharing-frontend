@@ -223,3 +223,13 @@ npm run build
 - Override state is in-memory only. It does not change tenant authorization, module visibility, API permissions, billing or contractual plan entitlements.
 - The plan catalogue and pricing remain illustrative and require commercial approval before use as an offer.
 - CI and browser interaction/accessibility acceptance remain outstanding on the latest head.
+
+
+
+## 23. Support escalation management preview — 1 January 2027
+
+- Expanded the platform support queue with Normal, High and Critical priorities; L1/L2/L3 escalation levels; named response-target labels; assignment; and Open, In progress, Waiting on customer, Escalated and Resolved states.
+- Added queue filters for priority, escalation and unassigned cases, plus a selected-case workspace for status/level updates and internal notes.
+- Extracted escalation progression and queue filtering into typed helpers with automated tests.
+- Response targets are illustrative labels, not calculated SLA timers. Internal notes and case changes remain local demo memory; no customer communication, notification, external ticket sync, SLA breach monitoring or durable audit trail is connected.
+- CI, browser interaction, responsive and accessibility acceptance remain outstanding on the latest branch head.
