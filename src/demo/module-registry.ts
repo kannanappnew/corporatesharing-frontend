@@ -398,6 +398,7 @@ navigationModules.push({ id: "legal-entities-portfolio", label: "Legal entities 
 navigationModules.push({ id: "property-hierarchy", label: "Property hierarchy", category: "Property", description: "Manage buildings, floors, units and rentable resources.", availability: "prototype" });
 navigationModules.push({ id: "availability-resources", label: "Availability & resources", category: "Bookings", description: "Review resource availability and shared booking conflicts.", availability: "prototype" });
 navigationModules.push({ id: "pricing-policies", label: "Pricing & policies", category: "Bookings", description: "Configure resource rates, membership pricing, GST and booking policies.", availability: "prototype" });
+navigationModules.push({ id: "payments-invoicing", label: "Payments & invoicing", category: "Finance", description: "Issue booking invoices, record offline collections and review refunds.", availability: "prototype" });
 
 const moduleByLabel = new Map(navigationModules.map(module => [module.label, module]));
 export function getNavigationModule(label: string): NavigationModule {
