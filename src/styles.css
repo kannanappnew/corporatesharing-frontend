@@ -189,3 +189,18 @@
 .tenant-cam-breakdown strong{color:#344e5e}
 .tenant-cam-breakdown small{color:#8a969e;font-size:9px;line-height:1.5}
 @media(max-width:620px){.tenant-lease-actions{grid-template-columns:1fr}.tenant-charge-actions{flex-direction:column;gap:4px}}
+
+/* Tenant CAM allocation and reconciliation preview */
+.pfin-cam-reconciliation{display:grid;gap:13px;margin:18px 0;padding:16px;border:1px solid #e4ebef;border-radius:11px;background:#fbfcfd}
+.pfin-cam-reconciliation-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pfin-cam-reconciliation-head>div{display:grid;gap:5px}
+.pfin-cam-reconciliation-head b{color:#344e5e;font-size:11px}
+.pfin-cam-reconciliation-head small,.pfin-cam-reconciliation>p{color:#84919a;font-size:9px;line-height:1.55}
+.pfin-cam-reconciliation-head label{display:grid;gap:5px;color:#71818b;font-size:9px;font-weight:600}
+.pfin-cam-reconciliation-head select{min-width:150px;padding:8px 10px;border:1px solid #dfe7eb;border-radius:7px;background:#fff;color:#344e5e;font:10px 'DM Sans',sans-serif}
+.pfin-cam-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.pfin-cam-summary>div{display:grid;gap:6px;padding:11px;border:1px solid #e9eef0;border-radius:8px;background:#fff}
+.pfin-cam-summary span{color:#84919a;font-size:9px}
+.pfin-cam-summary b{color:#344e5e;font:600 14px Manrope,sans-serif}
+.pfin-cam-reconciliation>p{margin:0}
+@media(max-width:620px){.pfin-cam-reconciliation{padding:12px}.pfin-cam-reconciliation-head{align-items:stretch;flex-direction:column}.pfin-cam-reconciliation-head label,.pfin-cam-reconciliation-head select{width:100%}.pfin-cam-summary{grid-template-columns:1fr}.pfin-cam-summary>div{grid-template-columns:1fr auto;align-items:center}}
