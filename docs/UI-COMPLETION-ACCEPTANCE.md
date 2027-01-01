@@ -266,3 +266,14 @@ npm run build
 - The previous run's automated suite passed 52/52 tests; typecheck failed and production build was skipped.
 - The corrected commit is `959fc6410ad12ce93e4c1b9ee7d8f085f6b881c5`. A successful CI run for that commit has not yet been observed; do not treat typecheck or production build as passed until GitHub Actions confirms them.
 - Browser, responsive, keyboard and assistive-technology acceptance remain outstanding. PR #2 remains draft and unmerged.
+
+
+## 27. Latest CI verification — 1 January 2027
+
+- GitHub Actions completed successfully for the current source head `73c0a3a5aa58e9f98e828dc3748db0219ae3c87c` on both push run #746 and pull-request run #747.
+- Both runs completed the dependency-install, unit/domain-test, TypeScript typecheck and production-build steps successfully.
+- Run #746: https://github.com/kannanappnew/corporatesharing-frontend/actions/runs/53141286601
+- Run #747: https://github.com/kannanappnew/corporatesharing-frontend/actions/runs/53141292492
+- This supersedes the earlier pending-CI notes in sections 8–26 for the current head.
+- Browser visual and interaction acceptance is still not complete. The repository has no Playwright/Cypress browser suite in its current package scripts, and no live preview URL or browser automation session has been supplied. Desktop/tablet/mobile, keyboard, screen-reader and PWA acceptance must not be marked passed based on CI alone.
+- PR #2 remains draft and unmerged pending browser acceptance.
