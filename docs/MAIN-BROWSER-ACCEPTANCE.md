@@ -24,6 +24,8 @@
 - Workspace modal keyboard checks: booking, unit, membership, invite, work-order, amenity reservation, community event, procurement and finance dialog flows opened; focus entered each dialog, Tab/Shift+Tab remained within it, Escape closed it, and focus returned to the invoking action. The Owner/Resident move-management view is a checklist section, not a modal dialog; its keyboard path is not covered by the modal focus-trap checks and remains unverified.
 - Navigation customizer dialog: initial focus enters the dialog, Tab and Shift+Tab wrap within it, Escape closes it, and focus returns to the trigger.
 - Recovered browser-test access in a fresh Vercel desktop sandbox and ran Playwright against the current `main` checkout.
+- Landing-page keyboard traversal: first 18 Tab stops followed the visible header, navigation, demo and CTA controls in document order; all focused elements were visible and no JavaScript errors occurred.
+- Organization-administrator workspace keyboard traversal: first 25 Tab stops reached the brand, navigation customizer and workspace navigation controls in sequence; no hidden/invisible focus targets or JavaScript errors were detected in this sample.
 - axe-core WCAG 2.1 A/AA scan: zero violations on all 10 stakeholder role views in the tested desktop viewport.
 - Responsive overflow recheck: no horizontal overflow at 360, 390, 430, 700, 768, 900, 1024, 1280 or 1440 CSS pixels.
 - Resident move-management checklist: named group is present, all four checkboxes are exposed, and Tab/Shift+Tab move between native checkbox controls. No page JavaScript errors during these checks.
@@ -37,7 +39,7 @@
 - `ce6c4cbd43e24517bdb254171ed080feb7764b5a`: add accessible names to the community-record search input and status filter.
 
 ## Open acceptance findings
-1. **Full keyboard and screen-reader acceptance remains open.** The navigation customizer and nine workspace dialog workflows have verified initial focus, Tab/Shift+Tab containment, Escape dismissal and focus restoration. The move-management checklist now has a named group and a Playwright Tab/Shift+Tab smoke check across its native checkboxes. Full-page keyboard paths, screen-reader announcements and assistive-technology checks remain outstanding. The community search and status filter now have explicit accessible names.
+1. **Full keyboard and screen-reader acceptance remains open.** The navigation customizer and nine workspace dialog workflows have verified initial focus, Tab/Shift+Tab containment, Escape dismissal and focus restoration. The move-management checklist now has a named group and a Playwright Tab/Shift+Tab smoke check across its native checkboxes. Landing-page and organization-admin workspace keyboard traversal samples passed, but exhaustive full-page keyboard paths, screen-reader announcements and assistive-technology checks remain outstanding. The community search and status filter now have explicit accessible names.
 2. **PWA install prompt remains unverified.** Service-worker registration, manifest and offline reload were verified, but browser install prompt behavior was not available in this Linux headless session.
 3. **Bundle optimisation improved.** The Vite build now splits React into cacheable runtime chunks: application entry 445.16 kB (98.53 kB gzip), React runtime 213.90 kB (66.40 kB gzip), React core 9.06 kB (3.42 kB gzip). No chunk exceeds the 500 kB warning threshold. This is vendor chunking, not route-level lazy loading.
 
