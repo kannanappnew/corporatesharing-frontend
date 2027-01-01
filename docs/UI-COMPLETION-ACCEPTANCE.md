@@ -160,3 +160,13 @@ npm run build
 - Hardened catalogue CSV export with UTF-8 BOM, quoted values, formula-leading text neutralization and explicit DOM cleanup.
 - Live tenant-scoped metrics, date-range queries, drill-down, scheduled delivery and report-result exports remain backend-dependent and are not implemented in this UI-only phase.
 - Browser acceptance remains outstanding.
+
+
+## 16. Member billing and membership portal routes — 1 January 2027
+
+- Added a dedicated member invoice register with illustrative due/paid records, amounts and contextual notices. It does not create invoices, issue receipts or process payments.
+- Added a separate membership summary view showing a sample Flex plan, illustrative monthly fee and renewal-review date. Plan changes remain notice-only.
+- Added an explicit member-only route resolver for My bookings, Find a space, Membership and Invoices; the member Overview continues to use the stakeholder dashboard.
+- Added regression tests proving member routes are dispatched to the member portal and invoice navigation is not exposed through this dispatch to unrelated roles.
+- All data is synthetic and local to the prototype; no billing, recurring payment, contract, GST invoice or backend persistence is connected.
+- Browser interaction and responsive acceptance remain outstanding.
