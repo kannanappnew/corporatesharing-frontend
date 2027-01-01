@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { accountBalances, balanced, incomeStatement, ledgerAccounts, makeJournal, trialBalance } from "./accounting-ledger";
+import { accountBalances, balanceSheet, balanced, incomeStatement, ledgerAccounts, makeJournal, trialBalance } from "./accounting-ledger";
 
 const validLines = [
   { accountCode: "1010", debit: 1250, credit: 0 },
@@ -217,4 +217,29 @@ test("builds an income statement from only the selected accounting month", () =>
   assert.equal(feb.find(account => account.code === "4000")?.amount, 0);
   assert.equal(feb.find(account => account.code === "5100")?.amount, 250);
   assert.deepEqual(incomeStatement(entries, "2027-13"), []);
+});
+
+test("balances assets against liabilities, equity and retained earnings", () => {
+  const entries = [
+    { id: "BS1", sourceId: "BS1", date: "2027-01-12T00:00:00.000Z", memo: "Owner opening capital", status: "Posted" as const, lines: [
+      { accountCode: "1010", debit: 5000, credit: 0 },
+      { accountCode: "3000", debit: 0, credit: 5000 },
+    ] },
+    { id: "BS2", sourceId: "BS2", date: "2027-01-15T00:00:00.000Z", memo: "Service revenue", status: "Posted" as const, lines: [
+      { accountCode: "1010", debit: 1180, credit: 0 },
+      { accountCode: "4000", debit: 0, credit: 1000 },
+      { accountCode: "2200", debit: 0, credit: 180 },
+    ] },
+    { id: "BS3", sourceId: "BS3", date: "2027-01-20T00:00:00.000Z", memo: "Operating expense", status: "Posted" as const, lines: [
+      { accountCode: "5100", debit: 200, credit: 0 },
+      { accountCode: "1010", debit: 0, credit: 200 },
+    ] },
+  ];
+  const report = balanceSheet(entries, "2027-01-31");
+  assert.equal(report.totalAssets, 5980);
+  assert.equal(report.totalLiabilities, 180);
+  assert.equal(report.totalEquity, 5800);
+  assert.equal(report.retainedEarnings, 800);
+  assert.equal(report.balanced, true);
+  assert.equal(balanceSheet(entries, "2027-01-10").totalAssets, 0);
 });
