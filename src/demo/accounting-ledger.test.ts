@@ -76,6 +76,8 @@ import { allocateRefund, allocateSettlement, isIsoDate, matchableSettlementAmoun
 
 test("validates real ISO calendar dates and rejects malformed dates", () => {
   assert.equal(isIsoDate("2027-01-01"), true);
+  assert.equal(isIsoDate("0001-01-01"), true);
+  assert.equal(isIsoDate("0000-01-01"), false);
   assert.equal(isIsoDate("2027-02-29"), false);
   assert.equal(isIsoDate("2027-13-01"), false);
   assert.equal(isIsoDate("01-01-2027"), false);
@@ -108,7 +110,7 @@ test("allocates refunds only against unrefunded captured payment allocations", (
 test("caps bank statement matching at the remaining settlement balance", () => {
   const settlement = { id: "S1", amount: 100 };
   const current = { amount: 80, matchedAmount: 10, settlementId: "S1" };
-  const other = [{ amount: 50, matchedAmount: 60, settlementId: "S1" }];
+  const other = [{ amount: 70, matchedAmount: 60, settlementId: "S1" }];
   assert.equal(matchableSettlementAmount(current, settlement, other), 30);
   assert.equal(matchableSettlementAmount({ amount: 80, matchedAmount: 0, settlementId: null }, settlement, other), 40);
 });
@@ -119,4 +121,17 @@ test("closes reconciliation only when statement lines and settlements fully matc
   assert.equal(reconciliationIsComplete([{ amount: 100, matchedAmount: 99, settlementId: "S1" }], settlement), false);
   assert.equal(reconciliationIsComplete([{ amount: 100, matchedAmount: 100, settlementId: "S1" }], [{ id: "S2", amount: 100 }]), false);
   assert.equal(reconciliationIsComplete([], settlement), false);
+});
+
+test("rejects invalid refund amounts and never allocates beyond captured balances", () => {
+  const payments = [{ id: "P1", invoiceId: "I1", amount: 25, accountCode: "1010", refundedAmount: 25, receivedAt: "2027-01-01" }];
+  assert.equal(allocateRefund(0, payments), null);
+  assert.equal(allocateRefund(Number.NaN, payments), null);
+  assert.equal(allocateRefund(0.01, payments), null);
+});
+
+test("does not allocate a non-positive or non-finite settlement", () => {
+  const payments = [{ id: "P1", invoiceId: "I1", amount: 25, accountCode: "1010", refundedAmount: 0, receivedAt: "2027-01-01" }];
+  assert.deepEqual(allocateSettlement(0, "1010", payments, []), { allocations: [], remaining: 0 });
+  assert.equal(Number.isNaN(allocateSettlement(Number.NaN, "1010", payments, []).remaining), true);
 });
