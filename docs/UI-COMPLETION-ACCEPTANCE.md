@@ -246,3 +246,14 @@ npm run build
 - Extracted incident progression, evidence closure guard and access-review action rules into typed helpers with automated tests.
 - All identities, incidents and evidence are synthetic. Policy controls do not enforce authentication, session expiry, approvals, data export restrictions, access revocation or security monitoring. No evidence files, forensic artefacts, immutable audit events, legal attestations or regulatory certifications are created.
 - Latest CI must pass; browser interaction, responsive, keyboard and accessibility acceptance remain outstanding.
+
+
+## 25. Platform audit and compliance readiness centre — 1 January 2027
+
+- Replaced the static audit-log sample table with a searchable activity register and combined tenant/category filters.
+- Added typed audit event metadata for actor, tenant, event, resource, result and category.
+- Added a compliance planning register mapping sample control expectations to ISO 27001, SOC 2 and GDPR reference frameworks, with evidence-owner, due-date and remediation status metadata.
+- Added open/overdue finding summaries and local status progression for remediation planning.
+- Added regression tests for combined audit filtering, open finding counts and overdue detection.
+- All records are synthetic planning examples. No production audit events, immutable logs, evidence files, legal interpretations, compliance attestations, external assessments or certifications are created. Framework mapping is not a claim of compliance.
+- CI and browser/responsive/accessibility acceptance remain outstanding on the latest head.
