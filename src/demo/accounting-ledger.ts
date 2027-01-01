@@ -43,3 +43,12 @@ export function balanceSheet(entries: JournalEntry[], asOfDate: string): Balance
   const totalEquity = equity.reduce((sum, account) => sum + account.creditBalance - account.debitBalance, 0) + retainedEarnings;
   return { assets, liabilities, equity, retainedEarnings, totalAssets, totalLiabilities, totalEquity, balanced: Math.abs(totalAssets - totalLiabilities - totalEquity) < 0.001 };
 }
+
+export function openingBalanceLines(accountCode: string, amount: number): LedgerLine[] {
+  const account = ledgerAccounts.find(item => item.code === accountCode);
+  if (!account || account.code === "3000" || account.type === "Income" || account.type === "Expense") throw new Error("Choose a balance-sheet account other than opening balance equity.");
+  if (!Number.isFinite(amount) || amount <= 0) throw new Error("Opening balance must be a positive finite amount.");
+  return account.type === "Asset"
+    ? [{ accountCode, debit: amount, credit: 0 }, { accountCode: "3000", debit: 0, credit: amount }]
+    : [{ accountCode: "3000", debit: amount, credit: 0 }, { accountCode, debit: 0, credit: amount }];
+}
