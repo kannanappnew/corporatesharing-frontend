@@ -7,7 +7,12 @@ export default function CommercialTenantPortalWorkspace({active,onNotice}:{activ
  const [tab,setTab]=useState<"Overview"|"Lease"|"Charges & CAM"|"Requests"|"Documents">("Overview");
  useEffect(()=>{setTab(active==="Lease & documents"?"Lease":active==="Rent & charges"||active==="CAM & service charges"||active==="Payments & dues"?"Charges & CAM":active==="Service requests"?"Requests":"Overview");},[active]);
  const [requests,setRequests]=useState(initialRequests);const [show,setShow]=useState(false);const [subject,setSubject]=useState("");const [category,setCategory]=useState("Facilities");const [priority,setPriority]=useState<"Normal"|"High">("Normal");
- const [query,setQuery]=useState("");\n const [renewalIntent,setRenewalIntent]=useState<"Not started"|"Requested"|"Under review">("Not started");\n const [noticeIntent,setNoticeIntent]=useState<"Not requested"|"Requested">("Not requested");\n const [disputes,setDisputes]=useState<Record<string,string>>({});\n const [disputeTarget,setDisputeTarget]=useState<string|null>(null);\n const [disputeReason,setDisputeReason]=useState("");
+ const [query,setQuery]=useState("");
+ const [renewalIntent,setRenewalIntent]=useState<"Not started"|"Requested"|"Under review">("Not started");
+ const [noticeIntent,setNoticeIntent]=useState<"Not requested"|"Requested">("Not requested");
+ const [disputes,setDisputes]=useState<Record<string,string>>({});
+ const [disputeTarget,setDisputeTarget]=useState<string|null>(null);
+ const [disputeReason,setDisputeReason]=useState("");
  const charges=useMemo(()=>[{id:"INV-CT-2701",label:"January base rent",amount:48000,due:"05 Jan 2027",status:"Due"},{id:"INV-CT-2702",label:"CAM provisional charge",amount:6200,due:"05 Jan 2027",status:"Due"},{id:"INV-CT-2691",label:"December base rent",amount:48000,due:"05 Dec 2026",status:"Paid"}],[]);
  const submit=()=>{if(!subject.trim()){onNotice("Describe the premises request before submitting.");return;}const item:Request={id:"TEN-"+(2043+requests.length),subject:subject.trim(),category,priority,status:"Submitted",created:new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})};setRequests(old=>[item,...old]);setSubject("");setShow(false);setTab("Requests");onNotice("Premises request submitted in local demo memory. No vendor has been notified.");};
  return <section className="booking-workspace">
