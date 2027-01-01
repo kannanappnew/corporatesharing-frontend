@@ -402,6 +402,10 @@ navigationModules.push({ id: "payments-invoicing", label: "Payments & invoicing"
 navigationModules.push({ id: "accounting-ledgers", label: "Accounting & ledgers", category: "Finance", description: "Review balanced journals, chart of accounts, trial balance and ledgers.", availability: "prototype" });
 
 
+navigationModules.push({ id: "commercial-lease-documents", label: "Lease & documents", category: "Property", description: "Review commercial lease documents, key dates and tenancy obligations.", availability: "prototype" });
+navigationModules.push({ id: "commercial-rent-charges", label: "Rent & charges", category: "Finance", description: "Review commercial rent schedules, charges and due dates.", availability: "prototype" });
+navigationModules.push({ id: "commercial-cam-charges", label: "CAM & service charges", category: "Finance", description: "Review common-area maintenance and service charge statements.", availability: "prototype" });
+
 const moduleByLabel = new Map(navigationModules.map(module => [module.label, module]));
 export function getNavigationModule(label: string): NavigationModule {
   return moduleByLabel.get(label) ?? { id: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"), label, category: "Workspace", description: "Workspace capability", availability: "preview" };
