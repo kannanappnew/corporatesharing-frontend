@@ -108,3 +108,13 @@ npm run build
 - Added responsive layout and compact mobile filters for lifecycle registers and review forms.
 - All actions remain local demo state. No lease execution, e-signature, legal notice, payment, deposit transfer, identity verification, inspection certification or owner notification is connected.
 - CI must pass on the latest branch head; browser interaction and responsive acceptance remain outstanding.
+
+
+## 11. Commercial tenancy workflow increment — 1 January 2027
+
+- Extended the commercial tenant lease view with a local renewal-interest action and a separate request-for-notice-discussion action. Neither is a legal notice or a lease amendment.
+- Added tenant charge-query submission with a required explanation and local query status.
+- Added a transparent illustrative CAM category breakdown to the tenant statement view.
+- Added responsive styling for lease actions, charge queries and CAM breakdown.
+- All interactions remain local demo state. No landlord/manager notification, legal notice, payment, invoice, dispute resolution, CAM reconciliation or document execution is connected.
+- CI must pass on the latest head; browser-based workflow acceptance remains outstanding.
