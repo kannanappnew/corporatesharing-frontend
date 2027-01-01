@@ -39,8 +39,8 @@ function PwaUpdateNotice() {
     navigator.serviceWorker.addEventListener("controllerchange", controllerChanged);
     return () => { navigator.serviceWorker.removeEventListener("controllerchange", controllerChanged); window.removeEventListener("beforeinstallprompt", installAvailable); };
   }, []);
-  if (!available) return null;
-  return <aside className="pwa-update-banner" role="status"><span>A new Corporate Sharing version is ready.</span><button disabled={updating} onClick={() => { updatingRef.current = true; setUpdating(true); registration?.waiting?.postMessage({ type: "SKIP_WAITING" }); }}>{updating ? "Updating…" : "Update now"}</button><button className="pwa-dismiss" onClick={() => setAvailable(false)} aria-label="Dismiss update">×</button></aside>;
+  if (!available && !installPrompt) return null;
+  return <aside className="pwa-update-banner" role="status"><span>{available ? "A new Corporate Sharing version is ready." : "Install Corporate Sharing for a faster workspace experience."}</span>{installPrompt && <button onClick={async () => { await installPrompt.prompt(); const choice = await installPrompt.userChoice; if (choice.outcome === "accepted") setInstallPrompt(null); }}>Install app</button>}{available && <button disabled={updating} onClick={() => { updatingRef.current = true; setUpdating(true); registration?.waiting?.postMessage({ type: "SKIP_WAITING" }); }}>{updating ? "Updating…" : "Update now"}</button>}<button className="pwa-dismiss" onClick={() => { setAvailable(false); setInstallPrompt(null); }} aria-label="Dismiss PWA notice">×</button></aside>;
 }
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
