@@ -2,7 +2,14 @@ const CACHE_PREFIX = "corporate-sharing";
 const CACHE_NAME = CACHE_PREFIX + "-shell-v2";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/brand-mark.svg", "/offline.html"];
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(SHELL);
+    const response = await fetch("/index.html");
+    const html = await response.text();
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\\.(?:js|css)(?:\\?[^"]*)?)"/g)].map(match => match[1]);
+    if (assets.length) await cache.addAll(assets);
+  })());
 });
 self.addEventListener("message", event => {
   if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
