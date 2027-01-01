@@ -390,6 +390,7 @@ export const navigationModules: NavigationModule[] = [
   }
 ];
 
+navigationModules.push({ id: "security-governance", label: "Security & governance", category: "Platform", description: "Review platform security posture, privileged access and incident governance.", availability: "prototype" });
 navigationModules.push({ id: "module-settings", label: "Module settings", category: "Administration", description: "Configure organization product modules.", availability: "prototype" });
 navigationModules.push({ id: "role-access", label: "Role access", category: "Administration", description: "Assign visible modules to stakeholder roles.", availability: "prototype" });
 navigationModules.push({ id: "location-configuration", label: "Location configuration", category: "Administration", description: "Configure module availability and role visibility per location.", availability: "prototype" });
