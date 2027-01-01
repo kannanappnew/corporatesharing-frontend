@@ -16,7 +16,7 @@ export type Booking = {
   date: string;
   time: string;
   amount: number;
-  status: "Confirmed" | "Awaiting payment" | "Checked in" | "Cancelled";
+  status: "Confirmed" | "Awaiting payment" | "Pending approval" | "Checked in" | "Cancelled";
   startsAt?: string;
   endsAt?: string;
 };
