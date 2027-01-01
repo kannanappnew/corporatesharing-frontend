@@ -17,6 +17,8 @@ This branch completes the UI prototype acceptance increment. All records remain 
 - [x] Property portfolio and property/unit workspace entry points.
 - [x] Property hierarchy and occupancy navigation.
 - [x] Resident/tenant role and community workflows.
+- [x] Dedicated owner self-service portal with portfolio occupancy, owner financial summary and local maintenance approval/review actions.
+- [x] Dedicated resident self-service portal with dues summary, service request creation, visitor pre-registration, amenity requests and move checklist.
 - [ ] Complete detailed commercial lease, rent, CAM, deposit and renewal interaction coverage.
 - [ ] Verify residential move-in/out, dues, visitor and amenity workflows end to end.
 
@@ -68,3 +70,13 @@ npm run build
 - Demo roles are a UI preview selector, not real authorization.
 - Backend API integration, persistent database storage, production identity, real payments, external notifications, RLS and production security require a separate backend/staging acceptance gate.
 - No production deployment is included in this branch.
+
+
+## 8. Owner and resident portal increment — 1 January 2027
+
+- Added a dedicated owner portal view for portfolio occupancy, property performance, illustrative owner statement summary and local maintenance approval/review actions.
+- Added a dedicated resident portal view for unit/dues summary, service request creation and tracking, visitor pre-registration, amenity reservation requests and move-in/out checklist.
+- Added a central owner/resident route resolver and regression tests to ensure these routes are dispatched only for the intended stakeholder roles.
+- Added responsive portal styles for summary grids, forms, approval actions and checklists.
+- All new actions remain local demo interactions. No payment, access pass, vendor dispatch, property-manager notification or booking availability check is connected.
+- CI for the new head is pending; this increment is not yet certified by the configured test/typecheck/build workflow.
