@@ -91,3 +91,19 @@ This is a source audit, not a screenshot-based visual audit. No browser/screensh
 ## Audit outcome
 
 **Not ready for final UI acceptance.** The current prototype is a strong foundation, but the P0 findings and core P1 gaps above should be resolved before API integration or a production-readiness claim.
+
+---
+
+## 7. Implementation progress update — 1 January 2027
+
+The following source-level remediation has been committed after the original audit snapshot:
+
+- **UI-001 — partially remediated:** Organization and Settings now open the organization settings workspace; Reports has a dedicated reporting centre; Quotations opens procurement; member My bookings, Find a space and Membership open a member self-service booking workspace. Commercial lease/document and rent/CAM navigation now routes to document and property-finance workspaces. Remaining navigation items still require full route coverage and browser acceptance.
+- **UI-002 — partially remediated:** a distinct Commercial tenant demo role and navigation group have been added. The role has entry points for lease documents, rent, CAM/service charges, payments and premises requests. Full lease creation, escalation, renewal, notice, handback and reconciliation workflows remain outstanding.
+- **UI-003 — partially remediated:** Platform Admin now has a local-demo Create organization flow that creates a trial tenant record with industry and plan selection. Real tenant provisioning, invitations, entitlement enforcement, billing, support assignment and integration credential/health management remain outstanding.
+- **UI-005 — partially remediated:** a dedicated reporting centre now includes a report catalogue, search, category/period filters and CSV catalogue export. Live datasets, drill-down, scheduled reports and permission-aware exports remain outstanding.
+- **UI-006 — partially remediated:** the member portal now supports local space discovery, booking requests, search and cancellation. Waitlists, membership changes, payment receipts and live availability remain outstanding.
+- **UI-009 — remediated at the dashboard provider boundary:** failed initial snapshot loading now displays an error and retry action.
+- **UI-010 — remediated:** the app shell now uses the synthetic demo identity “Alex Morgan”.
+
+**Verification status:** the first CI attempt for this implementation batch failed because the newly added commercial-tenant role object was missing a comma in src/demo/roles.ts. That syntax defect has been corrected in a subsequent commit. A successful CI run against the corrected latest branch head is still required. No browser screenshots, responsive viewport captures or assistive-technology tests have been performed.
