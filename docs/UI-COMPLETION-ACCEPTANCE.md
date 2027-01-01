@@ -213,3 +213,12 @@ npm run build
 - Status changes are local demo-memory updates only. They do not enforce tenant access, trigger dunning, create invoices, collect payments, change feature entitlements or notify an organization.
 - Existing organization onboarding and suspension/reactivation controls remain local prototype actions.
 - Automated CI and browser interaction acceptance remain required on the latest branch head.
+
+
+## 22. Platform plan entitlement matrix preview — 1 January 2027
+
+- Added an illustrative plan-to-capability matrix for portfolio, finance, maintenance, analytics, governance and external integrations.
+- Added an organization selector and tenant-level entitlement override preview with inherited-plan values and local custom overrides.
+- Override state is in-memory only. It does not change tenant authorization, module visibility, API permissions, billing or contractual plan entitlements.
+- The plan catalogue and pricing remain illustrative and require commercial approval before use as an offer.
+- CI and browser interaction/accessibility acceptance remain outstanding on the latest head.
