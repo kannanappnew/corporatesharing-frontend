@@ -94,6 +94,57 @@ export default function App() {
   const roleGroups = (navigation.find(item => item.id === roleId)?.groups ?? role.groups).map(group => ({ ...group, items: group.items.filter(([label]) => { const id=getNavigationModule(label).id; return enabledModuleIds.includes(id) && (roleModuleAssignments[roleId] ?? []).includes(id) && (!activeLocationConfig || (activeLocationConfig.enabledModuleIds.includes(id) && (activeLocationConfig.roleAssignments[roleId] ?? []).includes(id))); }) }));
   const loadDashboard = () => { setLoadError(""); void dashboardProvider.getSnapshot().then(data => { setSnapshot(data); setBookings(data.bookings); setLocationConfigurations(Object.fromEntries(data.locations.map(location=>[location.id,{enabledModuleIds:navigationModules.map(module=>module.id),roleAssignments:Object.fromEntries(demoRoles.map(item=>[item.id,[...new Set(item.groups.flatMap(group=>group.items.map(([label])=>getNavigationModule(label).id)))]]))}]))); if(data.locations[0])setActiveLocationId(data.locations[0].id); }).catch(() => setLoadError("The demo workspace could not be loaded. Check the provider and try again.")); };
   useEffect(() => { loadDashboard(); }, []);
+
+  // Shared keyboard and focus handling for feature dialogs. The navigation editor
+  // keeps its dedicated implementation; this covers the remaining workspace dialogs.
+  useEffect(() => {
+    const selector = '[role="dialog"][aria-modal="true"]:not(.navigation-editor)';
+    const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let lastOutside: HTMLElement | null = null;
+    let activeDialog: HTMLElement | null = null;
+    let wasOpen = false;
+    const dialogs = () => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(node => node.getClientRects().length > 0);
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target;
+      if (target instanceof HTMLElement && !target.closest(selector)) lastOutside = target;
+    };
+    const sync = () => {
+      const current = dialogs().at(-1) ?? null;
+      if (current && current !== activeDialog) {
+        activeDialog = current;
+        wasOpen = true;
+        const first = current.querySelector<HTMLElement>(focusable);
+        (first ?? current).focus();
+      } else if (!current && wasOpen) {
+        activeDialog = null;
+        wasOpen = false;
+        if (lastOutside?.isConnected) lastOutside.focus();
+      }
+    };
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+    const onKeyDown = (event: KeyboardEvent) => {
+      const current = dialogs().at(-1);
+      if (!current) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        const close = current.querySelector<HTMLElement>('[aria-label*="Close"], .modal-close, .visitor-modal-head button');
+        const cancel = current.querySelector<HTMLElement>('.modal-actions .secondary-button, .visitor-modal-actions .secondary-button, button[data-dialog-cancel]');
+        (close ?? cancel)?.click();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = Array.from(current.querySelectorAll<HTMLElement>(focusable)).filter(node => node.getClientRects().length > 0);
+      if (!items.length) { event.preventDefault(); current.focus(); return; }
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !current.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !current.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('keydown', onKeyDown);
+    sync();
+    return () => { observer.disconnect(); document.removeEventListener('focusin', onFocusIn); document.removeEventListener('keydown', onKeyDown); };
+  }, []);
   if (screen === "marketing") return <LandingPage onEnter={() => setScreen("workspace")} />;
 
   const chooseRole = (id: DemoRoleId) => {
