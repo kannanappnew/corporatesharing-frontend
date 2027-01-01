@@ -80,3 +80,14 @@ npm run build
 - Added responsive portal styles for summary grids, forms, approval actions and checklists.
 - All new actions remain local demo interactions. No payment, access pass, vendor dispatch, property-manager notification or booking availability check is connected.
 - CI for the new head is pending; this increment is not yet certified by the configured test/typecheck/build workflow.
+
+
+## 9. Reception and security portal increment — 1 January 2027
+
+- Added a dedicated front desk workspace for visitor check-in/check-out, visitor search and access history.
+- Added a delivery register with carrier/recipient details and local collection status.
+- Added a reception help-request queue with priority and status progression.
+- Added route resolver and regression tests so reception-only workflows are dispatched only for the reception/security role.
+- Responsive styles cover compact forms, register tables and status controls.
+- These are local demo records only. Identity verification, host approvals, visitor QR passes, access hardware, delivery notifications and connected helpdesk dispatch are not integrated.
+- CI for this increment is pending.
