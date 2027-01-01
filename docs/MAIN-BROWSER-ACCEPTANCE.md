@@ -39,7 +39,10 @@
 ## Latest CI verification — 1 January 2027
 - GitHub Actions run #780 for recovery commit `9265515545eb545f56d80f16fbb9e0705f1b20b6`: passed (tests, typecheck and production build).
 - GitHub Actions run #781 for accessibility commit `ce6c4cbd43e24517bdb254171ed080feb7764b5a`: passed.
-- The latest targeted community accessibility change is therefore CI-verified. A fresh local browser run was not possible in this pass because the existing Vercel sandbox execution endpoint returned 403 Not authorized; no new browser-session results are claimed.
+- GitHub Actions runs #783–#789 passed for targeted maintenance, people, property, visitor/delivery, communications, documents and procurement accessibility updates.
+- GitHub Actions run #790 for property finance search and status-filter accessible names: passed.
+- A source audit confirmed the inspected booking, notification, platform-audit, maintenance-form and people-invitation controls are already associated with visible labels or explicit accessible names; no redundant attributes were added.
+- A fresh local browser run was not possible in this pass because the existing Vercel sandbox execution endpoint returned 403 Not authorized; no new browser-session results are claimed.
 
 ## Release decision
 Browser acceptance is **in progress, not complete**. Do not claim full accessibility or offline acceptance, and do not begin backend integration until the open acceptance findings are closed or explicitly accepted by the product owner.
