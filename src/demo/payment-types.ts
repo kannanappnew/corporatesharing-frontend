@@ -1,0 +1,2 @@
+export type PaymentMethod="Cash"|"UPI (offline)"|"Bank transfer"|"Card (offline)"|"Other";
+export type InvoicePayment={id:string;invoiceNo:string;bookingId:string;customer:string;location:string;description:string;amount:number;gstRate:number;gstAmount:number;paidAmount:number;refundedAmount:number;method:PaymentMethod|"Unpaid";status:"Issued"|"Partially paid"|"Paid"|"Refunded";reconciled:boolean;issuedAt:string;dueDate:string};
