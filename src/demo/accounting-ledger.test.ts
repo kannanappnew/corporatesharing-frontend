@@ -71,3 +71,52 @@ test("derives normal debit and credit balances from posted entries", () => {
   assert.equal(revenue?.balance, 1250);
   assert.equal(balances.length, ledgerAccounts.length);
 });
+
+import { allocateRefund, allocateSettlement, isIsoDate, matchableSettlementAmount, reconciliationIsComplete } from "./payment-accounting";
+
+test("validates real ISO calendar dates and rejects malformed dates", () => {
+  assert.equal(isIsoDate("2027-01-01"), true);
+  assert.equal(isIsoDate("2027-02-29"), false);
+  assert.equal(isIsoDate("2027-13-01"), false);
+  assert.equal(isIsoDate("01-01-2027"), false);
+});
+
+test("allocates settlement FIFO without settling or refunding a collection twice", () => {
+  const payments = [
+    { id: "P1", invoiceId: "I1", amount: 100, accountCode: "1020", refundedAmount: 10, receivedAt: "2027-01-01" },
+    { id: "P2", invoiceId: "I2", amount: 80, accountCode: "1020", refundedAmount: 0, receivedAt: "2027-01-02" },
+  ];
+  const first = allocateSettlement(120, "1020", payments, []);
+  assert.deepEqual(first.allocations, [{ allocationId: "P1", amount: 90 }, { allocationId: "P2", amount: 30 }]);
+  const second = allocateSettlement(60, "1020", payments, [{ allocations: first.allocations }]);
+  assert.deepEqual(second.allocations, [{ allocationId: "P2", amount: 50 }]);
+  assert.equal(second.remaining, 10);
+});
+
+test("allocates refunds only against unrefunded captured payment allocations", () => {
+  const payments = [
+    { id: "P1", invoiceId: "I1", amount: 60, accountCode: "1020", refundedAmount: 20, receivedAt: "2027-01-01" },
+    { id: "P2", invoiceId: "I1", amount: 40, accountCode: "1010", refundedAmount: 0, receivedAt: "2027-01-02" },
+  ];
+  assert.deepEqual(allocateRefund(70, payments), [
+    { allocationId: "P1", amount: 40, accountCode: "1020" },
+    { allocationId: "P2", amount: 30, accountCode: "1010" },
+  ]);
+  assert.equal(allocateRefund(81, payments), null);
+});
+
+test("caps bank statement matching at the remaining settlement balance", () => {
+  const settlement = { id: "S1", amount: 100 };
+  const current = { amount: 80, matchedAmount: 10, settlementId: "S1" };
+  const other = [{ amount: 50, matchedAmount: 60, settlementId: "S1" }];
+  assert.equal(matchableSettlementAmount(current, settlement, other), 30);
+  assert.equal(matchableSettlementAmount({ amount: 80, matchedAmount: 0, settlementId: null }, settlement, other), 40);
+});
+
+test("closes reconciliation only when statement lines and settlements fully match", () => {
+  const settlement = [{ id: "S1", amount: 100 }];
+  assert.equal(reconciliationIsComplete([{ amount: 100, matchedAmount: 100, settlementId: "S1" }], settlement), true);
+  assert.equal(reconciliationIsComplete([{ amount: 100, matchedAmount: 99, settlementId: "S1" }], settlement), false);
+  assert.equal(reconciliationIsComplete([{ amount: 100, matchedAmount: 100, settlementId: "S1" }], [{ id: "S2", amount: 100 }]), false);
+  assert.equal(reconciliationIsComplete([], settlement), false);
+});
