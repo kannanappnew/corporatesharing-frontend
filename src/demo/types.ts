@@ -1,0 +1,28 @@
+export type WorkspaceLocation = {
+  id: string;
+  name: string;
+  address: string;
+  occupiedSeats: number;
+  totalSeats: 6;
+  rooms: number;
+  status: "Operational" | "Attention";
+};
+
+export type Booking = {
+  id: string;
+  customer: string;
+  resource: string;
+  location: string;
+  date: string;
+  time: string;
+  amount: number;
+  status: "Confirmed" | "Awaiting payment" | "Checked in";
+};
+
+export type DashboardSnapshot = {
+  locations: WorkspaceLocation[];
+  bookings: Booking[];
+  monthlyRevenue: number;
+  occupancy: number;
+  openRequests: number;
+};
