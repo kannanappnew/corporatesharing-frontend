@@ -391,6 +391,7 @@ export const navigationModules: NavigationModule[] = [
 ];
 
 navigationModules.push({ id: "module-settings", label: "Module settings", category: "Administration", description: "Configure organization product modules.", availability: "prototype" });
+navigationModules.push({ id: "role-access", label: "Role access", category: "Administration", description: "Assign visible modules to stakeholder roles.", availability: "prototype" });
 
 const moduleByLabel = new Map(navigationModules.map(module => [module.label, module]));
 export function getNavigationModule(label: string): NavigationModule {
