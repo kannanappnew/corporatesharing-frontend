@@ -2,7 +2,7 @@ export type PeriodJournalLine = { debit: number; credit: number };
 export type PeriodJournal = { date: string; lines: PeriodJournalLine[] };
 
 export function isAccountingPeriod(value: string): boolean {
-  return /^\\d{4}-(0[1-9]|1[0-2])$/.test(value);
+  return /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 }
 
 export function periodIsBalanced(entries: PeriodJournal[], period: string, epsilon = 0.001): boolean {
