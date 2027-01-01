@@ -19,7 +19,6 @@ const initialRecords: Record<string, WorkRecord[]> = {
   ],
 };
 
-const titleCase = (value: string) => value.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/&/g, "and");
 const makeSeed = (title: string): WorkRecord[] => [
   { id: "CS-1001", title: title + " review", reference: "Portfolio · Current cycle", owner: "Operations team", due: "08 Jan 2027", status: "Open" },
   { id: "CS-1002", title: "Pending approval", reference: "Location 01 · Downtown", owner: "Organization team", due: "10 Jan 2027", status: "In review" },
