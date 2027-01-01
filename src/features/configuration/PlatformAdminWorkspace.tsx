@@ -14,8 +14,6 @@ const initialTickets: Ticket[] = [
   { id: "SUP-2082", tenant: "Northstar Business Parks", subject: "Invoice export clarification", priority: "Normal", status: "In progress" },
   { id: "SUP-2083", tenant: "Meridian Retail Group", subject: "Subscription payment review", priority: "High", status: "Open" }
 ];
-const tabs = ["Organizations", "Subscriptions", "Platform usage", "Support queue", "Integrations", "Audit log", "Plans & billing", "Platform settings"];
-
 export default function PlatformAdminWorkspace({ active, onNotice }: { active: string; onNotice: (message: string) => void }) {
   const [tenants, setTenants] = useState(initialTenants);
   const [tickets, setTickets] = useState(initialTickets);
@@ -48,6 +46,6 @@ export default function PlatformAdminWorkspace({ active, onNotice }: { active: s
       {active === "Plans & billing" && <div className="metric-grid">{[["STARTER","₹2,499 / month","Single property · Core operations"],["GROWTH","₹7,999 / month","Multi-property · Finance and facilities"],["ENTERPRISE","Custom","Portfolio controls · Advanced governance"]].map(([name,price,detail])=><article className="panel" key={name}><span className="section-kicker">SUBSCRIPTION PLAN</span><h2>{name}</h2><strong>{price}</strong><p>{detail}</p><button onClick={()=>onNotice(name+" plan editor opened in demo preview.")}>Edit plan</button></article>)}</div>}
       {active === "Platform settings" && <div className="form-two-col"><label>PLATFORM NAME<input defaultValue="Corporate Sharing"/></label><label>DEFAULT CURRENCY<select defaultValue="INR"><option>INR</option><option>USD</option><option>AED</option></select></label><label>DEFAULT TIME ZONE<select defaultValue="Asia/Kolkata"><option>Asia/Kolkata</option><option>Asia/Dubai</option><option>UTC</option></select></label><label>DEFAULT GST MODE<select defaultValue="Configurable"><option>Configurable</option><option>Disabled</option></select></label><button className="primary-button" onClick={()=>onNotice("Platform settings saved in this local demo session.")}>Save settings</button></div>}
     </section>
-    <nav className="payment-actions">{tabs.map(tab=><button key={tab} className={active===tab?"primary-button":"secondary-button"} onClick={()=>onNotice("Choose "+tab+" from the platform navigation to open that workspace.")}>{tab}</button>)}</nav>
+  </div>;
   </div>;
 }
