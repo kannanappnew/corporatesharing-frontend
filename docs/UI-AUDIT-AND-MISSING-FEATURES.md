@@ -131,5 +131,5 @@ The following source-level remediation has been committed after the original aud
 ## 10. CI result update
 
 - CI run **#557** completed successfully for commit `fd911c062a79b7b12691460707bbebe6d5a5c2e9`: unit tests, TypeScript typecheck and production build all passed.
-- A final vendor-navigation regression test was committed afterward as `5097d4172d9301ec184d5ca620723a43a43b0e56`. This test-only commit still needs a fresh CI run.
+- A final vendor-navigation regression test was committed as `5097d4172d9301ec184d5ca620723a43a43b0e56`. CI runs **#561 (push)** and **#562 (pull request)** both passed unit tests, TypeScript typecheck and production build for this code head.
 - Browser screenshots, responsive device checks and accessibility walkthrough remain unperformed; therefore the PR is not ready to be marked ready-for-review or merged.
