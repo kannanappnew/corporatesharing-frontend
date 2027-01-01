@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { accountBalances, balanced, ledgerAccounts, makeJournal } from "./accounting-ledger";
+import { accountBalances, balanced, incomeStatement, ledgerAccounts, makeJournal, trialBalance } from "./accounting-ledger";
 
 const validLines = [
   { accountCode: "1010", debit: 1250, credit: 0 },
@@ -175,4 +175,46 @@ test("combines payment, procurement and property finance journals in one trial b
   assert.equal(balances.find(account => account.code === "1010")?.balance, 1180);
   assert.equal(balances.find(account => account.code === "2100")?.balance, 1180);
   assert.equal(balances.find(account => account.code === "4000")?.balance, 500);
+});
+
+test("separates cumulative closing balances from debit and credit movements", () => {
+  const entries = [
+    { id: "J1", sourceId: "S1", date: "2027-01-05T00:00:00.000Z", memo: "Opening collection", status: "Posted" as const, lines: [
+      { accountCode: "1010", debit: 1000, credit: 0 },
+      { accountCode: "4000", debit: 0, credit: 1000 },
+    ] },
+    { id: "J2", sourceId: "S2", date: "2027-02-05T00:00:00.000Z", memo: "Bank expense", status: "Posted" as const, lines: [
+      { accountCode: "5100", debit: 200, credit: 0 },
+      { accountCode: "1010", debit: 0, credit: 200 },
+    ] },
+  ];
+  const jan = trialBalance(entries, "2027-01-31");
+  const feb = trialBalance(entries, "2027-02-28");
+  assert.equal(jan.find(account => account.code === "1010")?.debitBalance, 1000);
+  assert.equal(jan.find(account => account.code === "1010")?.creditMovement, 0);
+  assert.equal(feb.find(account => account.code === "1010")?.debitMovement, 1000);
+  assert.equal(feb.find(account => account.code === "1010")?.creditMovement, 200);
+  assert.equal(feb.find(account => account.code === "1010")?.debitBalance, 800);
+  assert.equal(feb.reduce((sum, account) => sum + account.debitBalance, 0), feb.reduce((sum, account) => sum + account.creditBalance, 0));
+});
+
+test("builds an income statement from only the selected accounting month", () => {
+  const entries = [
+    { id: "J3", sourceId: "S3", date: "2027-01-10T00:00:00.000Z", memo: "January revenue", status: "Posted" as const, lines: [
+      { accountCode: "1010", debit: 1180, credit: 0 },
+      { accountCode: "4000", debit: 0, credit: 1000 },
+      { accountCode: "2200", debit: 0, credit: 180 },
+    ] },
+    { id: "J4", sourceId: "S4", date: "2027-02-10T00:00:00.000Z", memo: "February expense", status: "Posted" as const, lines: [
+      { accountCode: "5100", debit: 250, credit: 0 },
+      { accountCode: "1010", debit: 0, credit: 250 },
+    ] },
+  ];
+  const jan = incomeStatement(entries, "2027-01");
+  const feb = incomeStatement(entries, "2027-02");
+  assert.equal(jan.find(account => account.code === "4000")?.amount, 1000);
+  assert.equal(jan.find(account => account.code === "5100")?.amount, 0);
+  assert.equal(feb.find(account => account.code === "4000")?.amount, 0);
+  assert.equal(feb.find(account => account.code === "5100")?.amount, 250);
+  assert.deepEqual(incomeStatement(entries, "2027-13"), []);
 });
