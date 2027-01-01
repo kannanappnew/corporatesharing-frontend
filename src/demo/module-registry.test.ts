@@ -93,9 +93,10 @@ import { isPropertyLifecycleRoute } from "./property-lifecycle-routing";
 
 test("property lifecycle routes are available to management and tenancy stakeholders", () => {
   for (const role of ["organization", "property", "resident", "commercial-tenant"] as const) {
-    for (const route of ["Move management", "Inspections", "Occupancy", "Lease & documents"]) {
+    for (const route of ["Move management", "Inspections", "Occupancy"]) {
       assert.equal(isPropertyLifecycleRoute(role, route), true, role + " cannot access " + route);
     }
+    assert.equal(isPropertyLifecycleRoute(role, "Lease & documents"), role !== "commercial-tenant", role + " has incorrect lease route precedence");
   }
 });
 
@@ -123,6 +124,7 @@ test("member portal routes are not available to unrelated stakeholders", () => {
 
 
 import { isVendorPortalRoute } from "./vendor-routing";
+import { isCommercialTenantPortalRoute } from "./commercial-tenant-routing";
 
 test("vendor portal dispatches assigned jobs, site access, documents and quotations to its dedicated workspace", () => {
   for (const route of ["Overview", "Assigned jobs", "SLA calendar", "Site access", "Quotations", "Work history", "Documents"]) {
@@ -134,5 +136,18 @@ test("vendor portal routes are not exposed to unrelated stakeholders", () => {
   for (const role of ["organization", "property", "resident", "commercial-tenant", "finance", "member", "owner", "reception", "platform"] as const) {
     assert.equal(isVendorPortalRoute(role, "Site access"), false, role + " must not receive vendor site access dispatch");
     assert.equal(isVendorPortalRoute(role, "Documents"), false, role + " must not receive vendor document dispatch");
+  }
+});
+
+
+test("commercial tenant lease, charges, CAM and service requests dispatch to its dedicated portal", () => {
+  for (const route of ["Lease & documents", "Rent & charges", "CAM & service charges", "Payments & dues", "Service requests"]) {
+    assert.equal(isCommercialTenantPortalRoute("commercial-tenant", route), true, "commercial tenant route not dispatched: " + route);
+  }
+});
+
+test("commercial tenant portal routes remain isolated from other roles", () => {
+  for (const role of ["organization", "property", "resident", "finance", "member", "owner", "vendor", "reception", "platform"] as const) {
+    assert.equal(isCommercialTenantPortalRoute(role, "Lease & documents"), false, role + " must not receive commercial tenant dispatch");
   }
 });
