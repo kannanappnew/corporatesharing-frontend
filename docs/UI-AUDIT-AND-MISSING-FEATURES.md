@@ -118,3 +118,13 @@ The following source-level remediation has been committed after the original aud
 **CI evidence:** run #538 (push) for commit 3166e5be7771c0f8f49f206eaaa48aaa03f6d344 completed successfully: accounting/navigation tests, TypeScript typecheck and production build all passed. This successful run predates the final vendor portal and install-prompt commits. A new CI run is queued for the latest head; its result must be checked before acceptance.
 
 **Outstanding:** owner and residential workflows still need a complete interaction audit; reports still use demo catalogue data rather than live datasets; accessibility and screenshot-based browser acceptance are not yet established.
+## 9. Latest verification note — 1 January 2027
+
+- CI run **#546** passed all configured checks (accounting/navigation unit tests, TypeScript typecheck and production build) for commit `9f3423ab60ef4ba03a7955d4e088ad1c28ee5d08`.
+- CI run **#557** was started for commit `fd911c062a79b7b12691460707bbebe6d5a5c2e9`, including the latest portal routing and notification-centre additions. At the time of this note, the run is still in progress; it is not a pass until GitHub reports success.
+- The new commercial-tenant and vendor workspaces are UI prototypes. Their records, visit schedules, evidence notes and quotations are local-only; no tenant, vendor or customer communication is sent.
+- The notification centre and preference controls are local-only and do not send email, push or SMS notifications.
+- The PWA now includes app-shell/static-asset caching, an offline fallback and user-controlled update/install UI. Platform-specific install and offline behavior still requires browser/device acceptance.
+- The owner and resident routes use the existing property, finance, community, documents, visitor and communication workspaces. Their complete task journeys have not yet been validated end to end.
+
+**Final acceptance remains open:** the latest CI result and browser-based responsive/accessibility walkthrough are still required. No production deployment or backend integration has been performed.
