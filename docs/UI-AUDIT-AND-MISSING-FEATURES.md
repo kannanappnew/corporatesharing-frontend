@@ -128,3 +128,8 @@ The following source-level remediation has been committed after the original aud
 - The owner and resident routes use the existing property, finance, community, documents, visitor and communication workspaces. Their complete task journeys have not yet been validated end to end.
 
 **Final acceptance remains open:** the latest CI result and browser-based responsive/accessibility walkthrough are still required. No production deployment or backend integration has been performed.
+## 10. CI result update
+
+- CI run **#557** completed successfully for commit `fd911c062a79b7b12691460707bbebe6d5a5c2e9`: unit tests, TypeScript typecheck and production build all passed.
+- A final vendor-navigation regression test was committed afterward as `5097d4172d9301ec184d5ca620723a43a43b0e56`. This test-only commit still needs a fresh CI run.
+- Browser screenshots, responsive device checks and accessibility walkthrough remain unperformed; therefore the PR is not ready to be marked ready-for-review or merged.
