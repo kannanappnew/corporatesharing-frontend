@@ -15,7 +15,7 @@ export default function BookingWorkspace({snapshot,bookings,blocks,pricing,onBoo
   const conflict=bookings.some(b=>b.status!=="Cancelled"&&b.location===location&&b.resource===resource&&b.startsAt&&b.endsAt&&overlaps(start,end,b.startsAt,b.endsAt))||blocks.some(b=>b.location===location&&b.resource===resource&&overlaps(start,end,b.start,b.end));
   if(conflict){onNotice("Cannot save: this resource overlaps an existing booking or availability block. Choose another time or resource.");return;}
   const quote=quoteBooking(resource,duration,pricing);
-  const item:Booking={id:"CS-"+(2060+bookings.length),customer:customer.trim(),resource,location,date:new Date(date+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}),time:time+" · "+duration,amount:quote.total+quote.deposit,status:pricing.approvalRequired?"Pending approval":"Awaiting payment",startsAt:start,endsAt:end};
+  const item:Booking={id:"CS-"+(2060+bookings.length),customer:customer.trim(),resource,location,date:new Date(date+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}),time:time+" · "+duration,amount:quote.total+quote.deposit,taxableAmount:quote.base-quote.discount,gstAmount:quote.tax,depositAmount:quote.deposit,status:pricing.approvalRequired?"Pending approval":"Awaiting payment",startsAt:start,endsAt:end};
   onBookingsChange([item,...bookings]);setShowForm(false);onNotice("Demo booking "+item.id+" created with a configured quote of ₹"+(quote.total+quote.deposit).toLocaleString("en-IN")+". No payment was collected.");
  };
  return <div className="booking-workspace">
