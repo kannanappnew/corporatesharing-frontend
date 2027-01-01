@@ -11,6 +11,8 @@ const capabilities = [
 ];
 
 export default function LandingPage({ onEnter }: Props) {
+  const [submitted, setSubmitted] = useState(false);
+  const [enquiry, setEnquiry] = useState({ name: "", email: "", organization: "", interest: "Portfolio management", message: "" });
   return <main className="landing">
     <nav className="landing-nav">
       <a className="landing-brand" href="#home"><span className="landing-mark">✳</span><span>corporate<span>sharing</span><small>PROPERTY OPERATIONS</small></span></a>
