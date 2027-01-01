@@ -197,3 +197,10 @@ npm run build
 - This is a routing correctness fix; it does not connect lease execution, billing, CAM reconciliation, payments or external service workflows.
 - Follow-up route audit also keeps resident "Move management" in the resident self-service portal instead of allowing the broader property lifecycle workspace to intercept it. A regression test protects this precedence.
 - Vendor "Overview" is now dispatched to the dedicated technician workspace before the generic overview dashboard branch.
+## 20. Public marketing pricing and demo enquiry — 1 January 2027
+
+- Added a pricing/plan overview with Essential, Portfolio and Enterprise positioning and clear feature summaries. No prices or commercial entitlements are invented; final pricing is discovery-led and the section is explicitly illustrative.
+- Added a responsive contact/demo enquiry form with required name and email validation, organization, interest area and free-text needs.
+- Added a local confirmation state that explicitly states no information is transmitted or retained and no email/CRM notification is sent.
+- Added direct navigation to Platform, Industries, Our approach, Plans and Contact on desktop, with footer links and mobile-responsive layout.
+- No CRM, email provider, backend persistence or production lead capture is connected.
