@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { accountBalances, balanceSheet, balanced, incomeStatement, ledgerAccounts, makeJournal, openingBalanceLines, trialBalance } from "./accounting-ledger";
+import { accountBalances, balanceSheet, balanced, filterJournalEntries, incomeStatement, ledgerAccounts, makeJournal, openingBalanceLines, trialBalance } from "./accounting-ledger";
 
 const validLines = [
   { accountCode: "1010", debit: 1250, credit: 0 },
@@ -259,4 +259,19 @@ test("creates balanced opening entries for asset and liability accounts", () => 
   assert.throws(() => openingBalanceLines("4000", 100));
   assert.throws(() => openingBalanceLines("1010", 0));
   assert.throws(() => openingBalanceLines("9999", 100));
+});
+
+test("filters journal entries by legal entity and property without mixing unassigned journals", () => {
+  const entries = [
+    makeJournal("DIM-1", "Downtown collection", validLines, 31, { legalEntityId: "le-demo-01", propertyId: "prop-cs-01" }),
+    makeJournal("DIM-2", "Riverside collection", validLines, 32, { legalEntityId: "le-demo-01", propertyId: "prop-cs-02" }),
+    makeJournal("DIM-3", "Company-wide adjustment", validLines, 33, { legalEntityId: "le-demo-01", propertyId: null }),
+    makeJournal("DIM-4", "Unassigned legacy journal", validLines, 34),
+  ];
+  assert.equal(filterJournalEntries(entries, "le-demo-01").length, 3);
+  assert.equal(filterJournalEntries(entries, "le-demo-01", "prop-cs-01").length, 1);
+  assert.equal(filterJournalEntries(entries, "le-demo-01", "prop-cs-02")[0].sourceId, "DIM-2");
+  assert.equal(filterJournalEntries(entries, "all", "prop-cs-01").length, 1);
+  assert.equal(filterJournalEntries(entries, "le-demo-01", "all").some(entry => entry.sourceId === "DIM-4"), false);
+  assert.throws(() => makeJournal("DIM-5", "Invalid dimension", validLines, 35, { legalEntityId: "", propertyId: null }));
 });
