@@ -73,6 +73,7 @@ test("derives normal debit and credit balances from posted entries", () => {
 });
 
 import { allocateRefund, allocateSettlement, isIsoDate, matchableSettlementAmount, reconciliationIsComplete } from "./payment-accounting";
+import { isAccountingPeriod, periodIsBalanced } from "./accounting-period";
 
 test("validates real ISO calendar dates and rejects malformed dates", () => {
   assert.equal(isIsoDate("2027-01-01"), true);
@@ -134,4 +135,17 @@ test("does not allocate a non-positive or non-finite settlement", () => {
   const payments = [{ id: "P1", invoiceId: "I1", amount: 25, accountCode: "1010", refundedAmount: 0, receivedAt: "2027-01-01" }];
   assert.deepEqual(allocateSettlement(0, "1010", payments, []), { allocations: [], remaining: 0 });
   assert.equal(Number.isNaN(allocateSettlement(Number.NaN, "1010", payments, []).remaining), true);
+});
+
+test("validates accounting month format and closes only a balanced selected period", () => {
+  assert.equal(isAccountingPeriod("2027-01"), true);
+  assert.equal(isAccountingPeriod("2027-13"), false);
+  assert.equal(isAccountingPeriod("2027-1"), false);
+  const entries = [
+    { date: "2027-01-03T10:00:00.000Z", lines: [{ debit: 100, credit: 0 }, { debit: 0, credit: 100 }] },
+    { date: "2027-02-03T10:00:00.000Z", lines: [{ debit: 40, credit: 0 }, { debit: 0, credit: 35 }] },
+  ];
+  assert.equal(periodIsBalanced(entries, "2027-01"), true);
+  assert.equal(periodIsBalanced(entries, "2027-02"), false);
+  assert.equal(periodIsBalanced(entries, "2027-13"), false);
 });
