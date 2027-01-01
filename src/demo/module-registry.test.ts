@@ -105,3 +105,18 @@ test("property lifecycle routes are not exposed to unrelated stakeholder roles",
   }
   assert.equal(isPropertyLifecycleRoute("resident", "Accounting & ledgers"), false);
 });
+
+
+import { isMemberPortalRoute } from "./member-routing";
+
+test("member portal routes cover bookings, discovery, membership and invoices", () => {
+  for (const route of ["Overview", "My bookings", "Find a space", "Membership", "Invoices"]) {
+    assert.equal(isMemberPortalRoute("member", route), true, "member route not dispatched: " + route);
+  }
+});
+
+test("member portal routes are not available to unrelated stakeholders", () => {
+  for (const role of ["organization", "finance", "resident", "commercial-tenant", "vendor"] as const) {
+    assert.equal(isMemberPortalRoute(role, "Invoices"), false, role + " must not receive member invoice dispatch");
+  }
+});
