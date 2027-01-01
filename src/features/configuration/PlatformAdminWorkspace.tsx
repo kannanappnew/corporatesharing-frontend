@@ -47,5 +47,4 @@ export default function PlatformAdminWorkspace({ active, onNotice }: { active: s
       {active === "Platform settings" && <div className="form-two-col"><label>PLATFORM NAME<input defaultValue="Corporate Sharing"/></label><label>DEFAULT CURRENCY<select defaultValue="INR"><option>INR</option><option>USD</option><option>AED</option></select></label><label>DEFAULT TIME ZONE<select defaultValue="Asia/Kolkata"><option>Asia/Kolkata</option><option>Asia/Dubai</option><option>UTC</option></select></label><label>DEFAULT GST MODE<select defaultValue="Configurable"><option>Configurable</option><option>Disabled</option></select></label><button className="primary-button" onClick={()=>onNotice("Platform settings saved in this local demo session.")}>Save settings</button></div>}
     </section>
   </div>;
-  </div>;
 }
