@@ -224,3 +224,6 @@
 .pfin-statement-actions button{min-height:34px}
 .pfin-statement-actions button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:620px){.pfin-statement-actions{align-items:stretch;flex-direction:column}.pfin-statement-actions>div{display:grid;grid-template-columns:1fr 1fr}.pfin-statement-actions button{width:100%;padding-inline:8px}}
+
+/* Tablet header: hide the demo role switcher before it pushes the topbar beyond the viewport. */
+@media (min-width: 701px) and (max-width: 900px) { .role-select { display: none; } }
