@@ -204,3 +204,15 @@
 .pfin-cam-summary b{color:#344e5e;font:600 14px Manrope,sans-serif}
 .pfin-cam-reconciliation>p{margin:0}
 @media(max-width:620px){.pfin-cam-reconciliation{padding:12px}.pfin-cam-reconciliation-head{align-items:stretch;flex-direction:column}.pfin-cam-reconciliation-head label,.pfin-cam-reconciliation-head select{width:100%}.pfin-cam-summary{grid-template-columns:1fr}.pfin-cam-summary>div{grid-template-columns:1fr auto;align-items:center}}
+
+
+/* Owner statement reconciliation preview */
+.pfin-statement-filter{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:14px 0;color:#84919a;font-size:9px}
+.pfin-statement-filter label{display:grid;gap:5px;color:#71818b;font-size:9px;font-weight:600}
+.pfin-statement-filter select{min-width:190px;padding:8px 10px;border:1px solid #dfe7eb;border-radius:7px;background:#fff;color:#344e5e;font:10px 'DM Sans',sans-serif}
+.pfin-statement-filter>span{padding-bottom:8px}
+.pfin-cam-reconciliation .pfin-table-wrap{margin-top:2px}
+.pfin-cam-reconciliation .pfin-table td:first-child{min-width:190px;max-width:330px;white-space:normal}
+.pfin-cam-reconciliation .pfin-table td:first-child b{display:block;line-height:1.45}
+.pfin-cam-reconciliation .pfin-table td:first-child small{display:block;margin-top:4px;color:#8b989f;font-size:9px;overflow-wrap:anywhere}
+@media(max-width:620px){.pfin-statement-filter{align-items:stretch;flex-direction:column}.pfin-statement-filter select{width:100%}.pfin-statement-filter>span{padding:0}}
