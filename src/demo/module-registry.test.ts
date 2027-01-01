@@ -105,6 +105,7 @@ test("property lifecycle routes are not exposed to unrelated stakeholder roles",
     assert.equal(isPropertyLifecycleRoute(role, "Move management"), false, role + " must not receive lifecycle management dispatch");
   }
   assert.equal(isPropertyLifecycleRoute("resident", "Accounting & ledgers"), false);
+  assert.equal(isPropertyLifecycleRoute("resident", "Move management"), false, "resident move management must stay in the resident self-service portal");
 });
 
 
