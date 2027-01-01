@@ -204,3 +204,12 @@ npm run build
 - Added a local confirmation state that explicitly states no information is transmitted or retained and no email/CRM notification is sent.
 - Added direct navigation to Platform, Industries, Our approach, Plans and Contact on desktop, with footer links and mobile-responsive layout.
 - No CRM, email provider, backend persistence or production lead capture is connected.
+
+
+## 21. Platform subscription lifecycle preview — 1 January 2027
+
+- Expanded the platform subscription workspace with explicit Trial, Active, Past due, Suspended and Cancelled lifecycle states.
+- Added per-organization subscription status controls alongside plan selection and renewal/review metadata.
+- Status changes are local demo-memory updates only. They do not enforce tenant access, trigger dunning, create invoices, collect payments, change feature entitlements or notify an organization.
+- Existing organization onboarding and suspension/reactivation controls remain local prototype actions.
+- Automated CI and browser interaction acceptance remain required on the latest branch head.
