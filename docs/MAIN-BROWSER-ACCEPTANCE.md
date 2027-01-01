@@ -41,6 +41,9 @@
 - GitHub Actions run #781 for accessibility commit `ce6c4cbd43e24517bdb254171ed080feb7764b5a`: passed.
 - GitHub Actions runs #783–#789 passed for targeted maintenance, people, property, visitor/delivery, communications, documents and procurement accessibility updates.
 - GitHub Actions run #790 for property finance search and status-filter accessible names: passed.
+- GitHub Actions run #791 for this acceptance-report update: passed.
+- Follow-up source audit: the Owner/Resident portal move-management checklist uses native checkbox controls inside associated labels. The move-management workflow remains browser-keyboard unverified; source inspection alone is not treated as an interaction test.
+- Vendor/Technician quotation and job-update form controls are also associated with visible labels; the work-order selector is nested in its visible label.
 - A source audit confirmed the inspected booking, notification, platform-audit, maintenance-form and people-invitation controls are already associated with visible labels or explicit accessible names; no redundant attributes were added.
 - A fresh local browser run was not possible in this pass because the existing Vercel sandbox execution endpoint returned 403 Not authorized; no new browser-session results are claimed.
 
