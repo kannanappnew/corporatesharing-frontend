@@ -42,3 +42,13 @@ test("commercial tenant has a distinct, fully registered portal navigation", () 
   }
   assert.deepEqual(validateNavigationLabels(labels), []);
 });
+
+test("vendor technician navigation exposes dedicated job and quotation workflows", () => {
+  const role = demoRoles.find(item => item.id === "vendor");
+  assert.ok(role, "vendor role must exist");
+  const labels = role.groups.flatMap(group => group.items.map(([label]) => label));
+  for (const required of ["Assigned jobs", "SLA calendar", "Site access", "Quotations", "Work history"]) {
+    assert.ok(labels.includes(required), "vendor portal is missing " + required);
+  }
+  assert.deepEqual(validateNavigationLabels(labels), []);
+});
