@@ -179,3 +179,12 @@ npm run build
 - The member-only route resolver still gates these destinations to the member role; unrelated stakeholder roles continue to use their appropriate workspaces.
 - This is a dispatch correction only; member billing and membership records remain illustrative local demo data with no payment, invoice issuance, receipt generation or persistence.
 - CI and browser-based interaction acceptance must be checked on the latest branch head.
+
+
+## 18. Vendor portal site access and document routing — 1 January 2027
+
+- Routed vendor-only Overview, Assigned jobs, SLA calendar, Site access, Quotations, Work history and Documents destinations to the dedicated service-partner workspace.
+- Added a sample site-access instruction view tied to illustrative work orders. It is not an approved entry pass and does not perform identity verification, host approval, QR credential issuance, guard notification or hardware access control.
+- Added a vendor document register preview for agreement, insurance and safety-induction metadata. No files are stored, verified or approved; upload, expiry monitoring and compliance validation remain backend-dependent.
+- Added role-scoped route resolver and regression coverage to prevent unrelated stakeholders from receiving the vendor-only dispatch.
+- Browser acceptance and CI verification remain required on the final branch head.
