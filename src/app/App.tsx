@@ -15,8 +15,6 @@ import PaymentsWorkspace from "../features/bookings/PaymentsWorkspace";
 import AccountingLedgerWorkspace from "../features/finance/AccountingLedgerWorkspace";
 import {makeJournal,type JournalEntry,type LedgerLine} from "../demo/accounting-ledger";
 import type {InvoicePayment} from "../demo/payment-types";
-import PaymentsWorkspace from "../features/bookings/PaymentsWorkspace";
-import type {InvoicePayment} from "../demo/payment-types";
 import { defaultPricingRules, type PricingRules } from "../demo/pricing-rules";
 import { defaultOrganizationSettings, type OrganizationSettings } from "../demo/organization-settings";
 import LandingPage from "../features/marketing/LandingPage";
@@ -50,7 +48,6 @@ export default function App() {
   const [invoicePayments, setInvoicePayments] = useState<InvoicePayment[]>([]);
   const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
   const postLedgerJournal = (sourceId:string,memo:string,lines:LedgerLine[]) => { try { setJournalEntries(current=>[makeJournal(sourceId,memo,lines,current.length+1),...current]); } catch { setNotice("Accounting posting rejected: journal lines are not balanced."); } };
-  const [invoicePayments, setInvoicePayments] = useState<InvoicePayment[]>([]);
   const [notice, setNotice] = useState("");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [blocks, setBlocks] = useState<ResourceBlock[]>([]);
