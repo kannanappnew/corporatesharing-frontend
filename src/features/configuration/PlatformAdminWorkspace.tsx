@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { entitlementFeatures, resolveTenantEntitlement, type EntitlementOverrides } from "../../demo/platform-entitlements";\nimport { filterSupportCases, nextEscalationLevel } from "../../demo/support-escalations";
+import { entitlementFeatures, resolveTenantEntitlement, type EntitlementOverrides } from "../../demo/platform-entitlements";
+import { filterSupportCases, nextEscalationLevel } from "../../demo/support-escalations";
 
 type Tenant = { id: string; name: string; industry: string; properties: number; plan: string; status: "Active" | "Trial" | "Past due" | "Suspended" | "Cancelled"; renewal: string };
 type Ticket = { id: string; tenant: string; subject: string; priority: "Normal" | "High" | "Critical"; status: "Open" | "In progress" | "Waiting on customer" | "Escalated" | "Resolved"; assignee?: string; level: "L1" | "L2" | "L3"; responseTarget: string };
@@ -10,13 +11,14 @@ const initialTenants: Tenant[] = [
  {id:"ORG-1004",name:"Meridian Retail Group",industry:"Mall & retail",properties:3,plan:"Growth",status:"Suspended",renewal:"Past due"}
 ];
 const initialTickets: Ticket[] = [
- {id:"SUP-2081",tenant:"Lakeview Communities",subject:"Tenant onboarding assistance",priority:"High",status:"Open"},
- {id:"SUP-2082",tenant:"Northstar Business Parks",subject:"Invoice export clarification",priority:"Normal",status:"In progress",assignee:"Current platform admin"},
- {id:"SUP-2083",tenant:"Meridian Retail Group",subject:"Subscription payment review",priority:"High",status:"Open"}
+ {id:"SUP-2081",tenant:"Lakeview Communities",subject:"Tenant onboarding assistance",priority:"High",status:"Open",level:"L1",responseTarget:"Today · 16:00"},
+ {id:"SUP-2082",tenant:"Northstar Business Parks",subject:"Invoice export clarification",priority:"Normal",status:"In progress",assignee:"Current platform admin",level:"L2",responseTarget:"Tomorrow · 11:00"},
+ {id:"SUP-2083",tenant:"Meridian Retail Group",subject:"Subscription payment review",priority:"Critical",status:"Open",level:"L1",responseTarget:"Today · 13:00"}
 ];
 const plans=["Starter","Growth","Professional","Enterprise"];
 export default function PlatformAdminWorkspace({active,onNotice}:{active:string;onNotice:(message:string)=>void}) {
- const [tenants,setTenants]=useState(initialTenants);const [tickets,setTickets]=useState(initialTickets);\n const [selectedTicketId,setSelectedTicketId]=useState(initialTickets[0].id);const [ticketFilter,setTicketFilter]=useState("All");const [noteDraft,setNoteDraft]=useState("");const [ticketNotes,setTicketNotes]=useState<Record<string,string[]>>({});
+ const [tenants,setTenants]=useState(initialTenants);const [tickets,setTickets]=useState(initialTickets);
+ const [selectedTicketId,setSelectedTicketId]=useState(initialTickets[0].id);const [ticketFilter,setTicketFilter]=useState("All");const [noteDraft,setNoteDraft]=useState("");const [ticketNotes,setTicketNotes]=useState<Record<string,string[]>>({});
  const [query,setQuery]=useState("");const [selectedPlan,setSelectedPlan]=useState("All plans");
  const [createOpen,setCreateOpen]=useState(false);const [newName,setNewName]=useState("");const [newIndustry,setNewIndustry]=useState("Commercial");const [newPlan,setNewPlan]=useState("Growth");
  const [overrideTenantId,setOverrideTenantId]=useState(initialTenants[0].id);const [entitlementOverrides,setEntitlementOverrides]=useState<Record<string,EntitlementOverrides>>({});
@@ -24,7 +26,9 @@ export default function PlatformAdminWorkspace({active,onNotice}:{active:string;
  const createTenant=()=>{const name=newName.trim();if(!name){onNotice("Enter an organization name.");return;}if(tenants.some(t=>t.name.toLowerCase()===name.toLowerCase())){onNotice("An organization with this name already exists.");return;}const id="ORG-"+String(1001+tenants.length).padStart(4,"0");setTenants(current=>[{id,name,industry:newIndustry,properties:1,plan:newPlan,status:"Trial",renewal:"14 Jan 2027"},...current]);setNewName("");setCreateOpen(false);onNotice("Trial organization created in local demo memory. No tenant provisioning or invitation was sent.");};
  const updateTenant=(id:string,patch:Partial<Tenant>)=>setTenants(current=>current.map(t=>t.id===id?{...t,...patch}:t));
  const assign=(id:string)=>{setTickets(current=>current.map(t=>t.id===id?{...t,status:"In progress",assignee:"Current platform admin"}:t));onNotice("Support case assigned in local demo memory.");};
- const resolve=(id:string)=>{setTickets(current=>current.map(t=>t.id===id?{...t,status:"Resolved"}:t));onNotice("Support case resolved in local demo memory.");};\n const addInternalNote=()=>{const note=noteDraft.trim();if(!note){onNotice("Enter an internal note before adding it.");return;}setTicketNotes(current=>({...current,[selectedTicketId]:[...(current[selectedTicketId]??[]),note]}));setNoteDraft("");onNotice("Internal note added to this local demo case only.");};\n const escalate=(id:string)=>{setTickets(current=>current.map(t=>t.id===id?{...t,level:nextEscalationLevel(t.level),status:"Escalated"}:t));onNotice("Case escalation level updated in local demo memory. No notification was sent.");};
+ const resolve=(id:string)=>{setTickets(current=>current.map(t=>t.id===id?{...t,status:"Resolved"}:t));onNotice("Support case resolved in local demo memory.");};
+ const addInternalNote=()=>{const note=noteDraft.trim();if(!note){onNotice("Enter an internal note before adding it.");return;}setTicketNotes(current=>({...current,[selectedTicketId]:[...(current[selectedTicketId]??[]),note]}));setNoteDraft("");onNotice("Internal note added to this local demo case only.");};
+ const escalate=(id:string)=>{setTickets(current=>current.map(t=>t.id===id?{...t,level:nextEscalationLevel(t.level),status:"Escalated"}:t));onNotice("Case escalation level updated in local demo memory. No notification was sent.");};
  return <div className="payments-workspace">
   <section className="metric-grid">
    {[["ACTIVE ORGANIZATIONS",String(tenants.filter(t=>t.status==="Active").length),"Across demo industries"],["TRIAL WORKSPACES",String(tenants.filter(t=>t.status==="Trial").length),"Onboarding pipeline"],["MANAGED PROPERTIES",String(tenants.reduce((n,t)=>n+t.properties,0)),"Illustrative tenant total"],["OPEN SUPPORT CASES",String(tickets.filter(t=>t.status!=="Resolved").length),"Local demo queue"]].map(([label,value,detail])=><article className="metric-card" key={label}><div className="metric-top"><span>{label}</span></div><strong>{value}</strong><div className="metric-foot">{detail}</div></article>)}
