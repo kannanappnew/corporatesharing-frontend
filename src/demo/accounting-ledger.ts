@@ -2,7 +2,7 @@ export type LedgerAccountType="Asset"|"Liability"|"Equity"|"Income"|"Expense";
 export type LedgerAccount={code:string;name:string;type:LedgerAccountType};
 export type LedgerLine={accountCode:string;debit:number;credit:number};
 export type JournalEntry={id:string;sourceId:string;date:string;memo:string;status:"Posted";lines:LedgerLine[]};
-export const ledgerAccounts:LedgerAccount[]=[{code:"1000",name:"Cash on hand",type:"Asset"},{code:"1010",name:"Bank account",type:"Asset"},{code:"1020",name:"UPI settlement clearing",type:"Asset"},{code:"1030",name:"Card settlement clearing",type:"Asset"},{code:"1040",name:"Other collection clearing",type:"Asset"},{code:"1200",name:"Accounts receivable",type:"Asset"},{code:"1400",name:"Input GST receivable",type:"Asset"},{code:"2100",name:"Accounts payable",type:"Liability"},{code:"2110",name:"Goods received not invoiced",type:"Liability"},{code:"2200",name:"Output GST payable",type:"Liability"},{code:"2300",name:"Customer deposits and refunds",type:"Liability"},{code:"4000",name:"Workspace revenue",type:"Income"},{code:"5100",name:"Operating expenses",type:"Expense"}];
+export const ledgerAccounts:LedgerAccount[]=[{code:"1000",name:"Cash on hand",type:"Asset"},{code:"1010",name:"Bank account",type:"Asset"},{code:"1020",name:"UPI settlement clearing",type:"Asset"},{code:"1030",name:"Card settlement clearing",type:"Asset"},{code:"1040",name:"Other collection clearing",type:"Asset"},{code:"1200",name:"Accounts receivable",type:"Asset"},{code:"1400",name:"Input GST receivable",type:"Asset"},{code:"2100",name:"Accounts payable",type:"Liability"},{code:"2110",name:"Goods received not invoiced",type:"Liability"},{code:"2200",name:"Output GST payable",type:"Liability"},{code:"2300",name:"Customer deposits and refunds",type:"Liability"},{code:"3000",name:"Opening balance equity",type:"Equity"},{code:"4000",name:"Workspace revenue",type:"Income"},{code:"5100",name:"Operating expenses",type:"Expense"}];
 export function balanced(lines:LedgerLine[]){return lines.length>=2&&lines.every(x=>Number.isFinite(x.debit)&&Number.isFinite(x.credit)&&x.debit>=0&&x.credit>=0&&!(x.debit>0&&x.credit>0))&&new Set(lines.map(x=>x.accountCode)).size===lines.length&&lines.some(x=>x.debit>0)&&lines.some(x=>x.credit>0)&&Math.abs(lines.reduce((n,x)=>n+x.debit,0)-lines.reduce((n,x)=>n+x.credit,0))<0.001;}
 export function makeJournal(sourceId:string,memo:string,lines:LedgerLine[],sequence:number):JournalEntry{if(!sourceId.trim()||!memo.trim())throw new Error("Journal source and memo are required.");if(!balanced(lines))throw new Error("Journal must contain valid, balanced debit and credit lines with unique accounts.");if(lines.some(x=>!ledgerAccounts.some(a=>a.code===x.accountCode)))throw new Error("Journal contains an unknown account.");return{id:"CS-JE-"+String(sequence).padStart(5,"0"),sourceId,memo,date:new Date().toISOString(),status:"Posted",lines:lines.map(x=>({...x}))};}
 export function accountBalances(entries:JournalEntry[]){return ledgerAccounts.map(account=>{const lines=entries.flatMap(entry=>entry.lines.filter(line=>line.accountCode===account.code));const debit=lines.reduce((n,x)=>n+x.debit,0),credit=lines.reduce((n,x)=>n+x.credit,0);const debitNormal=account.type==="Asset"||account.type==="Expense";return{...account,debit,credit,balance:debitNormal?debit-credit:credit-debit};});}
@@ -29,4 +29,17 @@ export function incomeStatement(entries: JournalEntry[], period: string): Income
     const credit = lines.reduce((sum, line) => sum + line.credit, 0);
     return { ...account, amount: account.type === "Income" ? credit - debit : debit - credit };
   });
+}
+
+export type BalanceSheetSection = { assets: TrialBalanceRow[]; liabilities: TrialBalanceRow[]; equity: TrialBalanceRow[]; retainedEarnings: number; totalAssets: number; totalLiabilities: number; totalEquity: number; balanced: boolean };
+export function balanceSheet(entries: JournalEntry[], asOfDate: string): BalanceSheetSection {
+  const rows = trialBalance(entries, asOfDate);
+  const assets = rows.filter(account => account.type === "Asset");
+  const liabilities = rows.filter(account => account.type === "Liability");
+  const equity = rows.filter(account => account.type === "Equity");
+  const retainedEarnings = rows.filter(account => account.type === "Income" || account.type === "Expense").reduce((sum, account) => sum + account.creditBalance - account.debitBalance, 0);
+  const totalAssets = assets.reduce((sum, account) => sum + account.debitBalance - account.creditBalance, 0);
+  const totalLiabilities = liabilities.reduce((sum, account) => sum + account.creditBalance - account.debitBalance, 0);
+  const totalEquity = equity.reduce((sum, account) => sum + account.creditBalance - account.debitBalance, 0) + retainedEarnings;
+  return { assets, liabilities, equity, retainedEarnings, totalAssets, totalLiabilities, totalEquity, balanced: Math.abs(totalAssets - totalLiabilities - totalEquity) < 0.001 };
 }
