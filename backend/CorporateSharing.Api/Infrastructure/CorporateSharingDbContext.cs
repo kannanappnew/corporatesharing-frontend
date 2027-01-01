@@ -24,6 +24,7 @@ public sealed class CorporateSharingDbContext(DbContextOptions<CorporateSharingD
             entity.ToTable("legal_entities");
             entity.HasKey(x => x.Id);
             entity.HasIndex(x => new { x.TenantId, x.Code }).IsUnique();
+            entity.HasAlternateKey(x => new { x.TenantId, x.Id });
             entity.Property(x => x.Code).HasMaxLength(40).IsRequired();
             entity.Property(x => x.Name).HasMaxLength(200).IsRequired();
             entity.HasQueryFilter(x => x.TenantId == tenant.TenantId);
@@ -35,7 +36,7 @@ public sealed class CorporateSharingDbContext(DbContextOptions<CorporateSharingD
             entity.HasIndex(x => new { x.TenantId, x.Code }).IsUnique();
             entity.Property(x => x.Code).HasMaxLength(40).IsRequired();
             entity.Property(x => x.Name).HasMaxLength(200).IsRequired();
-            entity.HasOne<LegalEntityRecord>().WithMany().HasForeignKey(x => x.LegalEntityId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<LegalEntityRecord>().WithMany().HasForeignKey(x => new { x.TenantId, x.LegalEntityId }).HasPrincipalKey(x => new { x.TenantId, x.Id }).OnDelete(DeleteBehavior.Restrict);
             entity.HasQueryFilter(x => x.TenantId == tenant.TenantId);
         });
     }
