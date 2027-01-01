@@ -32,3 +32,13 @@ test("every stakeholder has one overview entry and no duplicate navigation item"
 test("unknown labels remain safely classified as preview instead of silently gaining access", () => {
   assert.equal(getNavigationModule("Unregistered capability").availability, "preview");
 });
+
+test("commercial tenant has a distinct, fully registered portal navigation", () => {
+  const role = demoRoles.find(item => item.id === "commercial-tenant");
+  assert.ok(role, "commercial tenant must be a distinct stakeholder role");
+  const labels = role.groups.flatMap(group => group.items.map(([label]) => label));
+  for (const required of ["Lease & documents", "Rent & charges", "CAM & service charges", "Payments & dues", "Service requests"]) {
+    assert.ok(labels.includes(required), "commercial tenant portal is missing " + required);
+  }
+  assert.deepEqual(validateNavigationLabels(labels), []);
+});
