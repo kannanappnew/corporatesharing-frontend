@@ -133,3 +133,13 @@ The following source-level remediation has been committed after the original aud
 - CI run **#557** completed successfully for commit `fd911c062a79b7b12691460707bbebe6d5a5c2e9`: unit tests, TypeScript typecheck and production build all passed.
 - A final vendor-navigation regression test was committed as `5097d4172d9301ec184d5ca620723a43a43b0e56`. CI runs **#561 (push)** and **#562 (pull request)** both passed unit tests, TypeScript typecheck and production build for this code head.
 - Browser screenshots, responsive device checks and accessibility walkthrough remain unperformed; therefore the PR is not ready to be marked ready-for-review or merged.
+
+## 11. Route-precedence and CI update — 1 January 2027
+
+- Commercial tenant route dispatch now uses a dedicated resolver. The commercial tenant's `Lease & documents` route is no longer intercepted by the general property lifecycle resolver.
+- Resident `Move management` now remains in the resident self-service portal rather than the general property lifecycle workspace.
+- Vendor `Overview` now dispatches to the dedicated vendor/technician workspace before the generic overview branch.
+- Added regression tests for commercial-tenant route ownership and resident lifecycle route precedence.
+- Latest push CI run **#674** passed unit tests, TypeScript typecheck and production build for source head `ba75e75c80d8ce78ec0039e108cb227a0497e8a7`.
+
+**Acceptance status:** route-precedence fixes and configured CI checks are complete. The broader UI audit findings above are not all closed by these changes. Browser-based role walkthroughs, responsive viewport captures, keyboard and assistive-technology checks, and PWA device acceptance remain unverified. Keep PR #2 in draft until these checks are completed.
