@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Booking, DashboardSnapshot, ResourceBlock } from "../../demo/types";
 
-type Block = { id:string; location:string; resource:string; start:string; end:string; reason:string };
 type Membership = { id:string; member:string; plan:"Flex"|"Dedicated"; location:string; start:string; end:string; status:"Active"|"Pending"|"Paused" };
 type Props = { snapshot:DashboardSnapshot; bookings:Booking[]; blocks:ResourceBlock[]; onBlocksChange:(items:ResourceBlock[])=>void; initialTab:"availability"|"memberships"; onNotice:(message:string)=>void };
 
@@ -31,12 +30,15 @@ export default function CoworkingAdmin({snapshot,bookings,blocks,onBlocksChange,
  const [showBlock,setShowBlock]=useState(false);
  const [showMember,setShowMember]=useState(false);
  const visibleResources=location==="Riverside"?resources:resources.filter(item=>item!=="Additional rentable space");
- const matchingBlocks=useMemo(()=>blocks.filter(block=>block.location===location),[blocks,location]);\n const rangeStart=new Date(calendarDate+"T00:00:00");\n const rangeEnd=new Date(rangeStart);\n if(calendarMode==="day")rangeEnd.setDate(rangeEnd.getDate()+1);else if(calendarMode==="week"){rangeStart.setDate(rangeStart.getDate()-rangeStart.getDay());rangeEnd.setTime(rangeStart.getTime());rangeEnd.setDate(rangeEnd.getDate()+7);}else{rangeStart.setDate(1);rangeEnd.setTime(rangeStart.getTime());rangeEnd.setMonth(rangeEnd.getMonth()+1);}\n const schedule=[...bookings.filter(b=>b.location===location&&b.startsAt&&b.endsAt&&b.status!=="Cancelled"&&new Date(b.startsAt)<rangeEnd&&new Date(b.endsAt)>rangeStart).map(b=>({id:b.id,resource:b.resource,start:b.startsAt!,end:b.endsAt!,label:b.customer,kind:"Booking"})),...matchingBlocks.filter(b=>new Date(b.start)<rangeEnd&&new Date(b.end)>rangeStart).map(b=>({id:b.id,resource:b.resource,start:b.start,end:b.end,label:b.reason,kind:"Blocked"}))].sort((a,b)=>a.start.localeCompare(b.start));
+ const matchingBlocks=useMemo(()=>blocks.filter(block=>block.location===location),[blocks,location]);
+ const rangeStart=new Date(calendarDate+"T00:00:00");
+ const rangeEnd=new Date(rangeStart);
+ if(calendarMode==="day")rangeEnd.setDate(rangeEnd.getDate()+1);else if(calendarMode==="week"){rangeStart.setDate(rangeStart.getDate()-rangeStart.getDay());rangeEnd.setTime(rangeStart.getTime());rangeEnd.setDate(rangeEnd.getDate()+7);}else{rangeStart.setDate(1);rangeEnd.setTime(rangeStart.getTime());rangeEnd.setMonth(rangeEnd.getMonth()+1);}\n const schedule=[...bookings.filter(b=>b.location===location&&b.startsAt&&b.endsAt&&b.status!=="Cancelled"&&new Date(b.startsAt)<rangeEnd&&new Date(b.endsAt)>rangeStart).map(b=>({id:b.id,resource:b.resource,start:b.startsAt!,end:b.endsAt!,label:b.customer,kind:"Booking"})),...matchingBlocks.filter(b=>new Date(b.start)<rangeEnd&&new Date(b.end)>rangeStart).map(b=>({id:b.id,resource:b.resource,start:b.start,end:b.end,label:b.reason,kind:"Blocked"}))].sort((a,b)=>a.start.localeCompare(b.start));
  const addBlock=()=>{
   if(!start||!end||new Date(end)<=new Date(start)){onNotice("Choose a valid block end after its start.");return;}
-  const collision=blocks.some(b=>b.location===location&&b.resource===resource&&new Date(start)<new Date(b.end)&&new Date(end)>new Date(b.start));
+  const collision=blocks.some(b=>b.location===location&&b.resource===resource&&new Date(start)<new Date(b.end)&&new Date(end)>new Date(b.start))||bookings.some(b=>b.status!=="Cancelled"&&b.location===location&&b.resource===resource&&!!b.startsAt&&!!b.endsAt&&new Date(start)<new Date(b.endsAt!)&&new Date(end)>new Date(b.startsAt!));
   if(collision){onNotice("This resource already has an overlapping block. Choose another time range.");return;}
-  setBlocks(current=>[{id:"BLK-"+(100+current.length+1),location,resource,start,end,reason},...current]);
+  onBlocksChange([{id:"BLK-"+(100+blocks.length+1),location,resource,start,end,reason},...blocks]);
   setShowBlock(false);onNotice("Availability block saved locally for "+resource+".");
  };
  const addMembership=()=>{
