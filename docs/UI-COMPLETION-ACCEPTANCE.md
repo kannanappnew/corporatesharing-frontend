@@ -233,3 +233,16 @@ npm run build
 - Extracted escalation progression and queue filtering into typed helpers with automated tests.
 - Response targets are illustrative labels, not calculated SLA timers. Internal notes and case changes remain local demo memory; no customer communication, notification, external ticket sync, SLA breach monitoring or durable audit trail is connected.
 - CI, browser interaction, responsive and accessibility acceptance remain outstanding on the latest branch head.
+
+
+
+## 24. Platform security and governance administration preview — 1 January 2027
+
+- Added a platform security and governance workspace to the platform administrator navigation.
+- Added a privileged-access review register with Pending, Confirmed and Revoke recommended decisions.
+- Added a security incident register with severity and Open, Investigating, Contained and Closed progression. Incident closure is blocked in the demo until all listed evidence items are marked Reviewed.
+- Added a compliance evidence metadata register with Missing, Requested, Collected and Reviewed states.
+- Added security policy configuration previews for multi-factor authentication posture, session timeout, dual approval for sensitive changes and bulk-export review.
+- Extracted incident progression, evidence closure guard and access-review action rules into typed helpers with automated tests.
+- All identities, incidents and evidence are synthetic. Policy controls do not enforce authentication, session expiry, approvals, data export restrictions, access revocation or security monitoring. No evidence files, forensic artefacts, immutable audit events, legal attestations or regulatory certifications are created.
+- Latest CI must pass; browser interaction, responsive, keyboard and accessibility acceptance remain outstanding.
