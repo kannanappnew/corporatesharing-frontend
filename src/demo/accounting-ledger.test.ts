@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { accountBalances, balanceSheet, balanced, incomeStatement, ledgerAccounts, makeJournal, trialBalance } from "./accounting-ledger";
+import { accountBalances, balanceSheet, balanced, incomeStatement, ledgerAccounts, makeJournal, openingBalanceLines, trialBalance } from "./accounting-ledger";
 
 const validLines = [
   { accountCode: "1010", debit: 1250, credit: 0 },
@@ -242,4 +242,21 @@ test("balances assets against liabilities, equity and retained earnings", () => 
   assert.equal(report.retainedEarnings, 800);
   assert.equal(report.balanced, true);
   assert.equal(balanceSheet(entries, "2027-01-10").totalAssets, 0);
+});
+
+test("creates balanced opening entries for asset and liability accounts", () => {
+  assert.deepEqual(openingBalanceLines("1010", 2500), [
+    { accountCode: "1010", debit: 2500, credit: 0 },
+    { accountCode: "3000", debit: 0, credit: 2500 },
+  ]);
+  assert.deepEqual(openingBalanceLines("2100", 900), [
+    { accountCode: "3000", debit: 900, credit: 0 },
+    { accountCode: "2100", debit: 0, credit: 900 },
+  ]);
+  assert.equal(balanced(openingBalanceLines("1010", 2500)), true);
+  assert.equal(balanced(openingBalanceLines("2100", 900)), true);
+  assert.throws(() => openingBalanceLines("3000", 100));
+  assert.throws(() => openingBalanceLines("4000", 100));
+  assert.throws(() => openingBalanceLines("1010", 0));
+  assert.throws(() => openingBalanceLines("9999", 100));
 });
