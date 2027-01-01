@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { accountBalances, incomeStatement, ledgerAccounts, trialBalance, type JournalEntry } from "../../demo/accounting-ledger";
+import { incomeStatement, ledgerAccounts, trialBalance, type JournalEntry } from "../../demo/accounting-ledger";
 type Entry={id:string;date:string;memo:string;account:string;debit:number;credit:number;status:"Posted"|"Draft"};
 type Invoice={id:string;party:string;date:string;due:string;subtotal:number;gst:number;status:"Paid"|"Due"|"Overdue"};
 const chartOfAccounts=ledgerAccounts;
