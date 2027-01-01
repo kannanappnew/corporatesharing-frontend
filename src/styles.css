@@ -216,3 +216,11 @@
 .pfin-cam-reconciliation .pfin-table td:first-child b{display:block;line-height:1.45}
 .pfin-cam-reconciliation .pfin-table td:first-child small{display:block;margin-top:4px;color:#8b989f;font-size:9px;overflow-wrap:anywhere}
 @media(max-width:620px){.pfin-statement-filter{align-items:stretch;flex-direction:column}.pfin-statement-filter select{width:100%}.pfin-statement-filter>span{padding:0}}
+
+
+/* Owner statement export and local review actions */
+.pfin-statement-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px}
+.pfin-statement-actions>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pfin-statement-actions button{min-height:34px}
+.pfin-statement-actions button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:620px){.pfin-statement-actions{align-items:stretch;flex-direction:column}.pfin-statement-actions>div{display:grid;grid-template-columns:1fr 1fr}.pfin-statement-actions button{width:100%;padding-inline:8px}}
