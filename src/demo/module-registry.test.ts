@@ -52,3 +52,25 @@ test("vendor technician navigation exposes dedicated job and quotation workflows
   }
   assert.deepEqual(validateNavigationLabels(labels), []);
 });
+
+import { isOwnerResidentPortalRoute } from "./portal-routing";
+
+test("owner portal routes cover portfolio, occupancy, income and approvals", () => {
+  for (const route of ["Overview", "My properties", "Occupancy", "Income statements", "Maintenance"]) {
+    assert.equal(isOwnerResidentPortalRoute("owner", route), true, "owner route not dispatched: " + route);
+  }
+  assert.equal(isOwnerResidentPortalRoute("owner", "Visitors"), false);
+});
+
+test("resident portal routes cover self-service home workflows", () => {
+  for (const route of ["Overview", "Payments & dues", "Service requests", "Visitors", "Amenity reservations", "Move management"]) {
+    assert.equal(isOwnerResidentPortalRoute("resident", route), true, "resident route not dispatched: " + route);
+  }
+  assert.equal(isOwnerResidentPortalRoute("resident", "Income statements"), false);
+});
+
+test("administrative roles cannot enter owner or resident portal dispatch", () => {
+  assert.equal(isOwnerResidentPortalRoute("organization", "Overview"), false);
+  assert.equal(isOwnerResidentPortalRoute("platform", "Maintenance"), false);
+  assert.equal(isOwnerResidentPortalRoute("vendor", "Service requests"), false);
+});
