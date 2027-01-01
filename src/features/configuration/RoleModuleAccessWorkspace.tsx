@@ -1,0 +1,14 @@
+import { useState } from "react";
+import { navigationModules } from "../../demo/module-registry";
+import type { DemoRole } from "../../demo/roles";
+
+type Props = { roles: DemoRole[]; assignments: Record<string,string[]>; onChange: (roleId:string,moduleIds:string[])=>void; onNotice:(message:string)=>void };
+export default function RoleModuleAccessWorkspace({roles,assignments,onChange,onNotice}:Props){
+ const [selectedRole,setSelectedRole]=useState(roles[0]?.id??"");
+ const role=roles.find(item=>item.id===selectedRole)??roles[0];
+ const enabled=new Set(assignments[role?.id??""]??[]);
+ const categories=[...new Set(navigationModules.map(module=>module.category))];
+ const toggle=(id:string,checked:boolean)=>{if(!role||id==="overview"||id==="module-settings")return;const next=checked?[...enabled,id]:[...enabled].filter(item=>item!==id);onChange(role.id,next);onNotice("Module visibility for "+role.label+" updated in this local demo.");};
+ if(!role)return null;
+ return <section className="role-access-workspace"><div className="module-config-intro"><div><span className="section-kicker">ROLE CONFIGURATION</span><h2>Role-to-module access</h2><p>Choose which enabled modules appear for each stakeholder role. These are illustrative visibility assignments, not permission grants.</p></div><div className="module-config-count"><strong>{enabled.size}</strong><span>assigned modules</span></div></div><div className="role-access-layout"><aside className="panel role-access-roles"><span className="section-kicker">STAKEHOLDER ROLES</span>{roles.map(item=><button key={item.id} className={item.id===role.id?"role-access-role selected":"role-access-role"} onClick={()=>setSelectedRole(item.id)}><span>{item.label}</span><small>{(assignments[item.id]??[]).length} modules</small></button>)}</aside><div className="role-access-modules">{categories.map(category=><section className="panel module-config-category" key={category}><div className="panel-heading"><div><span className="section-kicker">MODULE GROUP</span><h2>{category}</h2></div><span className="task-count">{navigationModules.filter(m=>m.category===category&&enabled.has(m.id)).length} assigned</span></div><div className="role-access-list">{navigationModules.filter(m=>m.category===category).map(module=><label className="role-access-item" key={module.id}><span><b>{module.label}</b><small>{module.description}</small></span><input type="checkbox" checked={enabled.has(module.id)} disabled={module.id==="overview"||module.id==="module-settings"} onChange={event=>toggle(module.id,event.target.checked)}/></label>)}</div></section>)}</div></div><div className="module-config-warning"><b>Security boundary</b><span>Role-to-module assignments only control prototype navigation. Production APIs must independently enforce tenant-scoped permissions on every operation.</span></div></section>;
+}
