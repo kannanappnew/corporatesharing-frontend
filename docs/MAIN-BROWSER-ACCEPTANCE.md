@@ -33,12 +33,12 @@
 ## Open acceptance findings
 1. **Full keyboard and screen-reader acceptance remains open.** The navigation customizer now has initial focus, a Tab/Shift+Tab focus trap, Escape dismissal and focus restoration. Other modal workflows, full-page keyboard paths, screen-reader announcements and assistive-technology checks remain outstanding.
 2. **PWA install prompt remains unverified.** Service-worker registration, manifest and offline reload were verified, but browser install prompt behavior was not available in this Linux headless session.
-3. **Bundle size warning remains.** Main JS chunk is approximately 671 kB uncompressed (168 kB gzip); consider route-level code splitting.
+3. **Bundle optimisation improved.** The Vite build now splits React into cacheable runtime chunks: application entry 445.16 kB (98.53 kB gzip), React runtime 213.90 kB (66.40 kB gzip), React core 9.06 kB (3.42 kB gzip). No chunk exceeds the 500 kB warning threshold. This is vendor chunking, not route-level lazy loading.
 
 ## Latest local verification — 1 January 2027
 - `npm run build`: passed after the shared dialog keyboard handler change.
 - `npm test`: 52/52 passed.
-- The local build still emits the Vite large-chunk warning.
+- The local build after React vendor chunking completes without the Vite large-chunk warning; 52/52 tests still pass.
 - The above new dialog code has not yet been accepted by GitHub Actions; CI must pass on the resulting commit.
 
 ## Release decision
