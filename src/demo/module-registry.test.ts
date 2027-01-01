@@ -120,3 +120,19 @@ test("member portal routes are not available to unrelated stakeholders", () => {
     assert.equal(isMemberPortalRoute(role, "Invoices"), false, role + " must not receive member invoice dispatch");
   }
 });
+
+
+import { isVendorPortalRoute } from "./vendor-routing";
+
+test("vendor portal dispatches assigned jobs, site access, documents and quotations to its dedicated workspace", () => {
+  for (const route of ["Overview", "Assigned jobs", "SLA calendar", "Site access", "Quotations", "Work history", "Documents"]) {
+    assert.equal(isVendorPortalRoute("vendor", route), true, "vendor route not dispatched: " + route);
+  }
+});
+
+test("vendor portal routes are not exposed to unrelated stakeholders", () => {
+  for (const role of ["organization", "property", "resident", "commercial-tenant", "finance", "member", "owner", "reception", "platform"] as const) {
+    assert.equal(isVendorPortalRoute(role, "Site access"), false, role + " must not receive vendor site access dispatch");
+    assert.equal(isVendorPortalRoute(role, "Documents"), false, role + " must not receive vendor document dispatch");
+  }
+});
