@@ -149,3 +149,30 @@ test("validates accounting month format and closes only a balanced selected peri
   assert.equal(periodIsBalanced(entries, "2027-02"), false);
   assert.equal(periodIsBalanced(entries, "2027-13"), false);
 });
+
+test("combines payment, procurement and property finance journals in one trial balance", () => {
+  const entries = [
+    makeJournal("PAY-1", "Customer collection", [
+      { accountCode: "1010", debit: 1180, credit: 0 },
+      { accountCode: "1200", debit: 0, credit: 1180 },
+    ], 21),
+    makeJournal("PROC-1", "Supplier invoice", [
+      { accountCode: "5100", debit: 1000, credit: 0 },
+      { accountCode: "1400", debit: 180, credit: 0 },
+      { accountCode: "2100", debit: 0, credit: 1180 },
+    ], 22),
+    makeJournal("PROP-1", "Property service charge", [
+      { accountCode: "1200", debit: 590, credit: 0 },
+      { accountCode: "4000", debit: 0, credit: 500 },
+      { accountCode: "2200", debit: 0, credit: 90 },
+    ], 23),
+  ];
+  const balances = accountBalances(entries);
+  const debitTotal = balances.reduce((sum, account) => sum + account.debit, 0);
+  const creditTotal = balances.reduce((sum, account) => sum + account.credit, 0);
+  assert.equal(debitTotal, 2950);
+  assert.equal(creditTotal, 2950);
+  assert.equal(balances.find(account => account.code === "1010")?.balance, 1180);
+  assert.equal(balances.find(account => account.code === "2100")?.balance, 1180);
+  assert.equal(balances.find(account => account.code === "4000")?.balance, 500);
+});
