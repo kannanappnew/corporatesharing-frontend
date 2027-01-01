@@ -390,6 +390,8 @@ export const navigationModules: NavigationModule[] = [
   }
 ];
 
+navigationModules.push({ id: "module-settings", label: "Module settings", category: "Administration", description: "Configure organization product modules.", availability: "prototype" });
+
 const moduleByLabel = new Map(navigationModules.map(module => [module.label, module]));
 export function getNavigationModule(label: string): NavigationModule {
   return moduleByLabel.get(label) ?? { id: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"), label, category: "Workspace", description: "Workspace capability", availability: "preview" };
