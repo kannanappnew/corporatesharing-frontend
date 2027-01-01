@@ -47,7 +47,7 @@ export default function App() {
   const [pricingRules, setPricingRules] = useState<PricingRules>(defaultPricingRules);
   const [invoicePayments, setInvoicePayments] = useState<InvoicePayment[]>([]);
   const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
-  const postLedgerJournal = (sourceId:string,memo:string,lines:LedgerLine[]) => { try { setJournalEntries(current=>[makeJournal(sourceId,memo,lines,current.length+1),...current]); } catch { setNotice("Accounting posting rejected: journal lines are not balanced."); } };
+  const postLedgerJournal = (sourceId:string,memo:string,lines:LedgerLine[]) => { try { const fingerprint=JSON.stringify(lines.map(line=>({accountCode:line.accountCode,debit:line.debit,credit:line.credit})).sort((a,b)=>a.accountCode.localeCompare(b.accountCode))); setJournalEntries(current=>{if(current.some(entry=>entry.sourceId===sourceId&&entry.memo===memo&&JSON.stringify(entry.lines.map(line=>({accountCode:line.accountCode,debit:line.debit,credit:line.credit})).sort((a,b)=>a.accountCode.localeCompare(b.accountCode)))===fingerprint)){setNotice("Duplicate journal posting blocked for this source and transaction.");return current;}return [makeJournal(sourceId,memo,lines,current.length+1),...current];}); } catch { setNotice("Accounting posting rejected: journal lines are invalid or unbalanced."); } };
   const [notice, setNotice] = useState("");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [blocks, setBlocks] = useState<ResourceBlock[]>([]);
