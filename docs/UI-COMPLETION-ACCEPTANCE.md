@@ -257,3 +257,12 @@ npm run build
 - Added regression tests for combined audit filtering, open finding counts and overdue detection.
 - All records are synthetic planning examples. No production audit events, immutable logs, evidence files, legal interpretations, compliance attestations, external assessments or certifications are created. Framework mapping is not a claim of compliance.
 - CI and browser/responsive/accessibility acceptance remain outstanding on the latest head.
+
+
+## 26. CI typecheck correction — 1 January 2027
+
+- Corrected the plan entitlement matrix to use the shared typed `getPlanEntitlement()` resolver instead of directly calling `Array.includes()` against a narrowly inferred literal tuple.
+- The correction addresses the TypeScript error reported by the previous CI run in `PlatformAdminWorkspace.tsx`.
+- The previous run's automated suite passed 52/52 tests; typecheck failed and production build was skipped.
+- The corrected commit is `959fc6410ad12ce93e4c1b9ee7d8f085f6b881c5`. A successful CI run for that commit has not yet been observed; do not treat typecheck or production build as passed until GitHub Actions confirms them.
+- Browser, responsive, keyboard and assistive-technology acceptance remain outstanding. PR #2 remains draft and unmerged.
