@@ -188,3 +188,10 @@ npm run build
 - Added a vendor document register preview for agreement, insurance and safety-induction metadata. No files are stored, verified or approved; upload, expiry monitoring and compliance validation remain backend-dependent.
 - Added role-scoped route resolver and regression coverage to prevent unrelated stakeholders from receiving the vendor-only dispatch.
 - Browser acceptance and CI verification remain required on the final branch head.
+
+## 19. Commercial tenant route-precedence correction — 1 January 2027
+
+- Added an explicit commercial-tenant route resolver for lease and documents, rent and charges, CAM and service charges, payments and dues, and service requests.
+- Corrected dispatch precedence so the general property lifecycle resolver no longer intercepts the commercial tenant's dedicated `Lease & documents` route.
+- Added regression coverage for all commercial-tenant portal routes and role isolation, and updated lifecycle route expectations.
+- This is a routing correctness fix; it does not connect lease execution, billing, CAM reconciliation, payments or external service workflows.
