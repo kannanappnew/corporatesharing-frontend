@@ -128,3 +128,14 @@ npm run build
 - Added responsive styling for the allocation selector, summary and allocation table.
 - The preview uses synthetic tenant areas and only demo-ledger expense entries. It does not create tenant charges, issue invoices, approve a reconciliation or collect payments.
 - CI must pass on the latest branch head; browser acceptance remains outstanding.
+
+
+## 13. Owner statement reconciliation preview — 1 January 2027
+
+- Added a property selector to the owner statement preview and derived income/expense totals from tagged property demo journals.
+- Added a journal register with per-journal debit/credit balance checks and aggregate debit, credit and variance summaries.
+- Made the statement period limitation explicit: the current demo journal shape has no transaction dates, so the view is ledger-to-date rather than a date-filtered monthly statement.
+- Kept the 8% management fee visibly labelled as an illustrative assumption; it is not a contract setting.
+- Added responsive styling for the statement property selector, reconciliation summaries and journal register.
+- Reconciliation validates arithmetic balance only for included demo journals. It does not establish bank reconciliation, completeness, source-document validity, owner entitlement or payout readiness. No owner remittance is initiated.
+- CI must pass on the latest branch head; browser-based acceptance remains outstanding.
