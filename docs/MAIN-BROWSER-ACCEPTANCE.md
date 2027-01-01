@@ -21,7 +21,7 @@
 - Simulated offline reload on the production preview rendered the homepage with the network disabled; cached JS and CSS assets were served by the active service worker.
 - axe-core color-contrast checks passed on the public landing page and all 10 demo stakeholder roles after color corrections.
 - Keyboard smoke check: the first Tab stop reaches the brand link and exposes a visible browser focus outline; active-location and role selectors have associated labels.
-- Workspace modal keyboard checks: booking, unit, membership, invite, work-order, amenity reservation, community event, procurement and finance dialog flows opened; focus entered each dialog, Tab/Shift+Tab remained within it, Escape closed it, and focus returned to the invoking action. Move-management dialog was not opened by the current automated trigger and remains unverified.
+- Workspace modal keyboard checks: booking, unit, membership, invite, work-order, amenity reservation, community event, procurement and finance dialog flows opened; focus entered each dialog, Tab/Shift+Tab remained within it, Escape closed it, and focus returned to the invoking action. The Owner/Resident move-management view is a checklist section, not a modal dialog; its keyboard path is not covered by the modal focus-trap checks and remains unverified.
 - Navigation customizer dialog: initial focus enters the dialog, Tab and Shift+Tab wrap within it, Escape closes it, and focus returns to the trigger.
 
 ## Fixes made during acceptance
