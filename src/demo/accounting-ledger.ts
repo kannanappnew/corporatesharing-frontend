@@ -22,7 +22,7 @@ export function trialBalance(entries: JournalEntry[], asOfDate: string): TrialBa
 }
 export type IncomeStatementRow = LedgerAccount & { amount: number };
 export function incomeStatement(entries: JournalEntry[], period: string): IncomeStatementRow[] {
-  if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(period)) return [];
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) return [];
   return ledgerAccounts.filter(account => account.type === "Income" || account.type === "Expense").map(account => {
     const lines = entries.filter(entry => entry.date.slice(0, 7) === period).flatMap(entry => entry.lines.filter(line => line.accountCode === account.code));
     const debit = lines.reduce((sum, line) => sum + line.debit, 0);
