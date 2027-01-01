@@ -18,17 +18,20 @@
 - Unit/domain tests: 52 passed.
 - TypeScript typecheck: passed.
 - Production build: passed.
+- Simulated offline reload on the production preview rendered the homepage with the network disabled; cached JS and CSS assets were served by the active service worker.
+- axe-core color-contrast checks passed on the public landing page and all 10 demo stakeholder roles after color corrections.
+- Keyboard smoke check: the first Tab stop reaches the brand link and exposes a visible browser focus outline; active-location and role selectors have associated labels.
 
 ## Fixes made during acceptance
 - `63c681ec1c683e338b9f2bd56d3813ca504480e2`: hide the demo role selector between 701px and 900px to prevent tablet topbar overflow.
+- `14dd0deac73cedf816fc74aa13702cb98a30d4c6`: serve cached static assets directly from the application cache during offline reload.
+- `d56bc6acddcc16350ca0038809ba95179cb3af8d` and `c20bb821f099e843a03f66b4d5e36459bbbaf2c4`: adjust muted text and status colors to meet WCAG AA contrast across the landing page and role workspaces.
 - `d19c3150ad54d9e2b9e6da88fe120fabd75b4065` and `d4a6b135ad0d300f731712a4a6aae35250413468`: add built JavaScript and CSS entry assets to the service-worker install cache and correct the asset matching expression.
 
 ## Open acceptance findings
-1. **Offline reload is not accepted.** The service worker registers and caches the app shell plus hashed JS/CSS entry assets, but a simulated offline reload still produced an empty React root. Investigate service-worker fetch interception/controller behavior and repeat the offline test until the rendered workspace is available offline.
-2. **Color contrast needs remediation.** axe-core reported serious `color-contrast` violations: 56 nodes on the public landing page and 34 nodes in the organization demo workspace. Inspect muted labels, eyebrow text, navigation group labels and related small text; correct foreground/background pairs to WCAG AA contrast and rerun axe across representative roles.
-3. **Keyboard and screen-reader acceptance remains open.** The automated pass has not yet completed focus order, dialog semantics, keyboard-only workflows or screen-reader checks.
-4. **PWA install prompt remains unverified.** Service-worker registration and manifest were verified, but browser install prompt behavior was not available in this Linux headless session.
-5. **Bundle size warning remains.** Main JS chunk is approximately 668 kB uncompressed; consider route-level code splitting.
+1. **Keyboard and screen-reader acceptance remains open.** A smoke check confirmed a visible first keyboard focus and associated labels for the two workspace selectors, but full focus order, keyboard-only workflows, modal/dialog semantics and screen-reader checks remain outstanding.
+2. **PWA install prompt remains unverified.** Service-worker registration, manifest and offline reload were verified, but browser install prompt behavior was not available in this Linux headless session.
+3. **Bundle size warning remains.** Main JS chunk is approximately 668 kB uncompressed; consider route-level code splitting.
 
 ## Release decision
 Browser acceptance is **in progress, not complete**. Do not claim full accessibility or offline acceptance, and do not begin backend integration until the open acceptance findings are closed or explicitly accepted by the product owner.
