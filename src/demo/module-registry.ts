@@ -400,7 +400,7 @@ navigationModules.push({ id: "availability-resources", label: "Availability & re
 navigationModules.push({ id: "pricing-policies", label: "Pricing & policies", category: "Bookings", description: "Configure resource rates, membership pricing, GST and booking policies.", availability: "prototype" });
 navigationModules.push({ id: "payments-invoicing", label: "Payments & invoicing", category: "Finance", description: "Issue booking invoices, record offline collections and review refunds.", availability: "prototype" });
 navigationModules.push({ id: "accounting-ledgers", label: "Accounting & ledgers", category: "Finance", description: "Review balanced journals, chart of accounts, trial balance and ledgers.", availability: "prototype" });
-navigationModules.push({ id: "payments-invoicing", label: "Payments & invoicing", category: "Finance", description: "Issue booking invoices, record offline collections and review refunds.", availability: "prototype" });
+
 
 const moduleByLabel = new Map(navigationModules.map(module => [module.label, module]));
 export function getNavigationModule(label: string): NavigationModule {
