@@ -88,3 +88,20 @@ test("non-reception roles cannot dispatch to reception-only routes", () => {
   assert.equal(isReceptionSecurityRoute("resident", "Access log"), false);
   assert.equal(isReceptionSecurityRoute("vendor", "Deliveries"), false);
 });
+
+import { isPropertyLifecycleRoute } from "./property-lifecycle-routing";
+
+test("property lifecycle routes are available to management and tenancy stakeholders", () => {
+  for (const role of ["organization", "property", "resident", "commercial-tenant"] as const) {
+    for (const route of ["Move management", "Inspections", "Occupancy", "Lease & documents"]) {
+      assert.equal(isPropertyLifecycleRoute(role, route), true, role + " cannot access " + route);
+    }
+  }
+});
+
+test("property lifecycle routes are not exposed to unrelated stakeholder roles", () => {
+  for (const role of ["platform", "reception", "finance", "member", "owner", "vendor"] as const) {
+    assert.equal(isPropertyLifecycleRoute(role, "Move management"), false, role + " must not receive lifecycle management dispatch");
+  }
+  assert.equal(isPropertyLifecycleRoute("resident", "Accounting & ledgers"), false);
+});
