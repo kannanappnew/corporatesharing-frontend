@@ -139,3 +139,14 @@ npm run build
 - Added responsive styling for the statement property selector, reconciliation summaries and journal register.
 - Reconciliation validates arithmetic balance only for included demo journals. It does not establish bank reconciliation, completeness, source-document validity, owner entitlement or payout readiness. No owner remittance is initiated.
 - CI must pass on the latest branch head; browser-based acceptance remains outstanding.
+
+
+## 14. Owner statement export and review — 1 January 2027
+
+- Added CSV export for the selected property's owner statement summary and tagged demo journal register.
+- CSV values are quoted and formula-leading text is neutralized to reduce spreadsheet formula injection risk.
+- Added a local review state. Review is enabled only when at least one tagged journal exists and aggregate debit/credit variance is within the configured tolerance.
+- The review state is browser-session UI state only; it is not an approval record, audit event or remittance authorization.
+- Added responsive action styling and preserved the explicit ledger-to-date limitation because demo journal entries do not include transaction dates.
+- No real owner statement, statutory report, payment or remittance is generated.
+- CI must pass on the latest branch head; browser acceptance remains outstanding.
