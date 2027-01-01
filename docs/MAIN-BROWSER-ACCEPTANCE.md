@@ -21,7 +21,7 @@
 - Simulated offline reload on the production preview rendered the homepage with the network disabled; cached JS and CSS assets were served by the active service worker.
 - axe-core color-contrast checks passed on the public landing page and all 10 demo stakeholder roles after color corrections.
 - Keyboard smoke check: the first Tab stop reaches the brand link and exposes a visible browser focus outline; active-location and role selectors have associated labels.
-- Workspace modal keyboard checks: booking, unit, membership, invite, work-order, amenity reservation, community event, procurement and finance dialog flows opened; focus entered each dialog, Shift+Tab remained within it, Escape closed it, and focus returned to the invoking action. Move-management dialog was not opened by the current automated trigger and remains unverified.
+- Workspace modal keyboard checks: booking, unit, membership, invite, work-order, amenity reservation, community event, procurement and finance dialog flows opened; focus entered each dialog, Tab/Shift+Tab remained within it, Escape closed it, and focus returned to the invoking action. Move-management dialog was not opened by the current automated trigger and remains unverified.
 - Navigation customizer dialog: initial focus enters the dialog, Tab and Shift+Tab wrap within it, Escape closes it, and focus returns to the trigger.
 
 ## Fixes made during acceptance
@@ -29,17 +29,17 @@
 - `14dd0deac73cedf816fc74aa13702cb98a30d4c6`: serve cached static assets directly from the application cache during offline reload.
 - `d56bc6acddcc16350ca0038809ba95179cb3af8d` and `c20bb821f099e843a03f66b4d5e36459bbbaf2c4`: adjust muted text and status colors to meet WCAG AA contrast across the landing page and role workspaces.
 - `d19c3150ad54d9e2b9e6da88fe120fabd75b4065` and `d4a6b135ad0d300f731712a4a6aae35250413468`: add built JavaScript and CSS entry assets to the service-worker install cache and correct the asset matching expression.
+- `ce6c4cbd43e24517bdb254171ed080feb7764b5a`: add accessible names to the community-record search input and status filter.
 
 ## Open acceptance findings
-1. **Full keyboard and screen-reader acceptance remains open.** The navigation customizer now has initial focus, a Tab/Shift+Tab focus trap, Escape dismissal and focus restoration. Other modal workflows, full-page keyboard paths, screen-reader announcements and assistive-technology checks remain outstanding.
+1. **Full keyboard and screen-reader acceptance remains open.** The navigation customizer and nine workspace dialog workflows have verified initial focus, Tab/Shift+Tab containment, Escape dismissal and focus restoration. Move-management dialog, full-page keyboard paths, screen-reader announcements and assistive-technology checks remain outstanding. The community search and status filter now have explicit accessible names.
 2. **PWA install prompt remains unverified.** Service-worker registration, manifest and offline reload were verified, but browser install prompt behavior was not available in this Linux headless session.
 3. **Bundle optimisation improved.** The Vite build now splits React into cacheable runtime chunks: application entry 445.16 kB (98.53 kB gzip), React runtime 213.90 kB (66.40 kB gzip), React core 9.06 kB (3.42 kB gzip). No chunk exceeds the 500 kB warning threshold. This is vendor chunking, not route-level lazy loading.
 
-## Latest local verification — 1 January 2027
-- `npm run build`: passed after the shared dialog keyboard handler change.
-- `npm test`: 52/52 passed.
-- The local build after React vendor chunking completes without the Vite large-chunk warning; 52/52 tests still pass.
-- The above new dialog code has not yet been accepted by GitHub Actions; CI must pass on the resulting commit.
+## Latest CI verification — 1 January 2027
+- GitHub Actions run #780 for recovery commit `9265515545eb545f56d80f16fbb9e0705f1b20b6`: passed (tests, typecheck and production build).
+- GitHub Actions run #781 for accessibility commit `ce6c4cbd43e24517bdb254171ed080feb7764b5a`: passed.
+- The latest targeted community accessibility change is therefore CI-verified. A fresh local browser run was not possible in this pass because the existing Vercel sandbox execution endpoint returned 403 Not authorized; no new browser-session results are claimed.
 
 ## Release decision
 Browser acceptance is **in progress, not complete**. Do not claim full accessibility or offline acceptance, and do not begin backend integration until the open acceptance findings are closed or explicitly accepted by the product owner.
