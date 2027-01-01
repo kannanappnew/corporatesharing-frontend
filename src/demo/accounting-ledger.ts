@@ -16,8 +16,8 @@ export function trialBalance(entries: JournalEntry[], asOfDate: string): TrialBa
     type: account.type,
     debitMovement: account.debit,
     creditMovement: account.credit,
-    debitBalance: Math.max(0, account.balance),
-    creditBalance: Math.max(0, -account.balance),
+    debitBalance: account.type === "Asset" || account.type === "Expense" ? Math.max(0, account.balance) : Math.max(0, -account.balance),
+    creditBalance: account.type === "Asset" || account.type === "Expense" ? Math.max(0, -account.balance) : Math.max(0, account.balance),
   }));
 }
 export type IncomeStatementRow = LedgerAccount & { amount: number };
