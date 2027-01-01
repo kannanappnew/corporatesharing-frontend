@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --pretty",
     "preview": "vite preview",
-    "test": "tsx --test src/demo/accounting-ledger.test.ts src/demo/module-registry.test.ts"
+    "test": "tsx --test src/demo/accounting-ledger.test.ts src/demo/module-registry.test.ts src/demo/platform-entitlements.test.ts"
   },
   "dependencies": {
     "react": "^19.0.0",
