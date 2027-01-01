@@ -9,7 +9,7 @@ export default function LocationConfigurationWorkspace({locations,roles,configur
  const [locationId,setLocationId]=useState(locations[0]?.id??"");const [roleId,setRoleId]=useState(roles[0]?.id??"");
  const location=locations.find(item=>item.id===locationId)??locations[0];const config=configurations[location?.id??""];
  if(!location||!config)return null;
- const enabled=new Set(config.enabledModuleIds);const assigned=new Set(config.roleAssignments[roleId]??[]);const categories=[...new Set(navigationModules.map(module=>module.category))];
+ const enabled=new Set(config.enabledModuleIds);const assigned=new Set(config.roleAssignments[roleId]??[]);
  const update=(next:ScopeConfig,message:string)=>{onChange(location.id,next);onNotice(message);};
  const toggleModule=(id:string,checked:boolean)=>{if(id==="overview"||id==="module-settings"||id==="location-configuration")return;const ids=checked?[...config.enabledModuleIds,id]:config.enabledModuleIds.filter(item=>item!==id);update({...config,enabledModuleIds:ids},navigationModules.find(m=>m.id===id)?.label+" "+(checked?"enabled":"disabled")+" for "+location.name+". Existing role assignments are preserved.");};
  const toggleRole=(id:string,checked:boolean)=>{if(id==="overview"||id==="module-settings"||id==="location-configuration"||!enabled.has(id))return;const values=config.roleAssignments[roleId]??[];const nextValues=checked?[...values,id]:values.filter(item=>item!==id);update({...config,roleAssignments:{...config.roleAssignments,[roleId]:nextValues}}, "Role visibility updated for "+location.name+".");};
