@@ -13,7 +13,7 @@ import ResourceAvailabilityWorkspace from "../features/bookings/ResourceAvailabi
 import PricingRulesWorkspace from "../features/bookings/PricingRulesWorkspace";
 import PaymentsWorkspace from "../features/bookings/PaymentsWorkspace";
 import AccountingLedgerWorkspace from "../features/finance/AccountingLedgerWorkspace";
-import {makeJournal,type JournalEntry,type LedgerLine} from "../demo/accounting-ledger";
+import {makeJournal,type JournalEntry,type LedgerLine,type LedgerDimensions} from "../demo/accounting-ledger";
 import { isAccountingPeriod, periodIsBalanced } from "../demo/accounting-period";
 import type {InvoicePayment} from "../demo/payment-types";
 import { defaultPricingRules, type PricingRules } from "../demo/pricing-rules";
@@ -49,7 +49,7 @@ export default function App() {
   const [invoicePayments, setInvoicePayments] = useState<InvoicePayment[]>([]);
   const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
   const [closedAccountingPeriods,setClosedAccountingPeriods] = useState<string[]>([]);
-  const postLedgerJournal = (sourceId:string,memo:string,lines:LedgerLine[]):boolean => { try { const fingerprint=JSON.stringify(lines.map(line=>({accountCode:line.accountCode,debit:line.debit,credit:line.credit})).sort((a,b)=>a.accountCode.localeCompare(b.accountCode)));if(journalEntries.some(entry=>entry.sourceId===sourceId&&entry.memo===memo&&JSON.stringify(entry.lines.map(line=>({accountCode:line.accountCode,debit:line.debit,credit:line.credit})).sort((a,b)=>a.accountCode.localeCompare(b.accountCode)))===fingerprint)){setNotice("Duplicate journal posting blocked for this source and transaction.");return false;}const period=new Date().toISOString().slice(0,7);if(closedAccountingPeriods.includes(period)){setNotice("Posting blocked: the current accounting period is closed.");return false;}setJournalEntries(current=>[makeJournal(sourceId,memo,lines,current.length+1),...current]);return true; } catch { setNotice("Accounting posting rejected: journal lines are invalid or unbalanced.");return false; } };
+  const postLedgerJournal = (sourceId:string,memo:string,lines:LedgerLine[],dimensions?:LedgerDimensions):boolean => { try { const fingerprint=JSON.stringify(lines.map(line=>({accountCode:line.accountCode,debit:line.debit,credit:line.credit})).sort((a,b)=>a.accountCode.localeCompare(b.accountCode)));if(journalEntries.some(entry=>entry.sourceId===sourceId&&entry.memo===memo&&JSON.stringify(entry.lines.map(line=>({accountCode:line.accountCode,debit:line.debit,credit:line.credit})).sort((a,b)=>a.accountCode.localeCompare(b.accountCode)))===fingerprint)){setNotice("Duplicate journal posting blocked for this source and transaction.");return false;}const period=new Date().toISOString().slice(0,7);if(closedAccountingPeriods.includes(period)){setNotice("Posting blocked: the current accounting period is closed.");return false;}setJournalEntries(current=>[makeJournal(sourceId,memo,lines,current.length+1,dimensions),...current]);return true; } catch { setNotice("Accounting posting rejected: journal lines are invalid or unbalanced.");return false; } };
   const [notice, setNotice] = useState("");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [blocks, setBlocks] = useState<ResourceBlock[]>([]);
