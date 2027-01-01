@@ -13,6 +13,8 @@ import ResourceAvailabilityWorkspace from "../features/bookings/ResourceAvailabi
 import PricingRulesWorkspace from "../features/bookings/PricingRulesWorkspace";
 import PaymentsWorkspace from "../features/bookings/PaymentsWorkspace";
 import type {InvoicePayment} from "../demo/payment-types";
+import PaymentsWorkspace from "../features/bookings/PaymentsWorkspace";
+import type {InvoicePayment} from "../demo/payment-types";
 import { defaultPricingRules, type PricingRules } from "../demo/pricing-rules";
 import { defaultOrganizationSettings, type OrganizationSettings } from "../demo/organization-settings";
 import LandingPage from "../features/marketing/LandingPage";
@@ -43,6 +45,7 @@ export default function App() {
   const [locationConfigurations, setLocationConfigurations] = useState<Record<string,{enabledModuleIds:string[];roleAssignments:Record<string,string[]>}>>({});
   const [organizationSettings, setOrganizationSettings] = useState<OrganizationSettings>(defaultOrganizationSettings);
   const [pricingRules, setPricingRules] = useState<PricingRules>(defaultPricingRules);
+  const [invoicePayments, setInvoicePayments] = useState<InvoicePayment[]>([]);
   const [invoicePayments, setInvoicePayments] = useState<InvoicePayment[]>([]);
   const [notice, setNotice] = useState("");
   const [bookings, setBookings] = useState<Booking[]>([]);
