@@ -97,3 +97,14 @@ npm run build
 
 - Promoted owner, resident and reception overview dispatch ahead of the generic overview branch so each stakeholder lands on their dedicated self-service workspace from the role switcher.
 - Added this correction after reviewing the conditional route precedence; the latest head must pass CI before it is considered verified.
+
+
+## 10. Property lifecycle increment — 1 January 2027
+
+- Added a dedicated lifecycle workspace for move-in and move-out coordination, lease renewal review, deposit return review and property inspections.
+- Added a searchable/filterable lifecycle register with record creation and status progression.
+- Added focused review details: move condition/key checklist, lease renewal checkpoints, deposit-return amount review and inspection notes.
+- Added role-gated route dispatch for organization administrators, property managers, residents and commercial tenants, with regression coverage for unrelated roles.
+- Added responsive layout and compact mobile filters for lifecycle registers and review forms.
+- All actions remain local demo state. No lease execution, e-signature, legal notice, payment, deposit transfer, identity verification, inspection certification or owner notification is connected.
+- CI must pass on the latest branch head; browser interaction and responsive acceptance remain outstanding.
