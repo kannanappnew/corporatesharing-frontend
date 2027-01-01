@@ -91,3 +91,9 @@ npm run build
 - Responsive styles cover compact forms, register tables and status controls.
 - These are local demo records only. Identity verification, host approvals, visitor QR passes, access hardware, delivery notifications and connected helpdesk dispatch are not integrated.
 - CI for this increment is pending.
+
+
+### Route acceptance correction
+
+- Promoted owner, resident and reception overview dispatch ahead of the generic overview branch so each stakeholder lands on their dedicated self-service workspace from the role switcher.
+- Added this correction after reviewing the conditional route precedence; the latest head must pass CI before it is considered verified.
